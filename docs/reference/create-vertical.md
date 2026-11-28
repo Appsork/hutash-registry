@@ -350,7 +350,7 @@ its `tag` argument or from the `group_by` prop of the `models_page` widget in `v
 output in the project; not named, the app's own route runs as before. The `ffmpeg` step supports it with
 `burn_subtitles_ass` (`preset: quality|speed`), `burn_subtitles` (SRT or VTT with a `force_style`),
 `get_dimensions`, and progress events for a listener. Subs ships `render-styled.yaml` and
-`render-plain.yaml` but does not opt in yet.
+`render-plain.yaml` and offers them as a preview: `workflow_when_setting: new_export_preview` makes the workflow export depend on a boolean setting ("New export (preview)", off by default, read fresh on every export; anything but `true` keeps the route).
 
 ## From nothing to running, with commands
 
