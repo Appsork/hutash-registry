@@ -830,21 +830,21 @@ own docstring calls this "the one app-specific seam"): an async
 can change what a `${settings.X}` reference resolves to based on THIS
 run's own inputs.
 
-Real example — hutash-subs's `resolve_translate_model`
-(`api/services/translation_languages.py`), registered via
-`create_app(spec=SPEC, settings_resolver=resolve_translate_model)`:
+Real example, now retired — hutash-subs used this hook for exactly one decision,
+"which installed model serves the target language the user picked", until audit
+rank 6 (2026-11-28) moved that decision into the workflow YAML as a `model:` rule
+(see "A step can pick its model by a rule" above). Subs registers no resolver any
+more and `api/services/translation_languages.py` is gone. The rule's behaviour is
+the one the hook had:
 
-1. If the user explicitly picked a model AND the "Choose Translation
-   Model" toggle is on (`translate_enabled` + `translate_model` both
-   set) — use it. Ignoring a stale `translate_model` while the toggle is
-   off is what makes switching the toggle off actually mean "back to
-   automatic."
-2. Otherwise, pick whatever installed model supports the run's OWN
-   `target_lang` input — the user picked a language, so which model
-   serves it is resolved automatically, not left to a fixed setting that
-   might not cover it.
-3. Otherwise, left exactly as stored — `capability_step`'s own "no model
-   installed" error is the honest answer, not a guess.
+1. A model the user chose in Settings wins (`prefer: ${settings.translate_model}`).
+2. Otherwise the installed model that offers the run's own `target_lang`.
+3. Otherwise an error naming the language and what IS offered. (The hook left the
+   model unset and the step fell back to the first installed model, which could
+   translate into the wrong language; the rule refuses instead.)
+
+The hook itself still works for an app whose per-run settings change for a reason a
+`model:` rule cannot express.
 
 Without a registered resolver, `${settings.X_model}` is simply whatever
 Settings holds — right for a vertical whose model choice never depends
