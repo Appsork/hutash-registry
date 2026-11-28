@@ -1352,3 +1352,42 @@ model's manifest on every run (`reference/capability-interfaces.md`). The
 shipped verticals that predate the standard keep their own, older spellings
 of the source-language and target-language input ids; that is harmless and is
 not a template to copy.
+
+## Caption styles and platforms as data
+
+An app that burns or saves styled captions ships its looks as data, not code. The kit
+(`hutash_workflow.ass_styles`, `ass_platforms`) turns them into ASS.
+
+`application/data/styles/*.yaml`, one per style, in file name order (the order is the display order):
+
+```yaml
+id: minimal                      # unique; what `style_id` and `format: ass` params name
+name: Minimal Lowercase
+description: Quiet lowercase lines that fade in and out
+tags: [podcast, vlog, calm]
+style:                           # the ASS Style line
+  name: Minimal
+  size: scaled(46)               # scaled to the frame; 46 is the size on a 1080-tall frame
+  bold: false
+  outline: max(1, round(size * 0.03))
+  alignment: 2
+  margin_v: 40
+unit: segment                    # segment | word | word_line (word_line needs `highlight: {colour, base}`)
+events:
+  - text: lower                  # none | upper | lower
+    vars: {fade: 'max(60, min(220, span_ms // 3))'}
+    tags: 'n2\pos(${centre_x},${subtitle_y})ad(${fade},${fade})'
+```
+
+Numbers are expressions: `+ - * / //`, `min max round int`, `scaled(n)`, `color('#RRGGBB')`, and the names
+`width height centre_x subtitle_y margin_x size span_ms` plus any `vars`. Nothing else is evaluated; an unknown name,
+a call or an attribute is an error that names the style. `of: previous` (unit `segment` only) adds a second event
+carrying the previous line. A bad file stops the app at start with the file name and the field.
+
+`application/data/platforms/*.yaml`, one per preset: `id name description width height safe_top safe_bottom
+subtitle_y max_width`, optionally `detect: true` (the preset a video of that shape resolves to) and exactly one
+`fallback: true`. `auto` is reserved.
+
+An app with `application/data/styles/` also gets `POST /projects/{id}/transcript` from the kit: it saves
+`transcripts/subtitles.ass` (the styled file, carrying the transcript in ASS comments) and
+`transcripts/subtitles.srt`. Body: `segments` (with word timings), optional `style_id` and `platform`.
