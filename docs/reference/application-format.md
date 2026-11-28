@@ -1430,3 +1430,23 @@ permissions:
   that code does, whatever the kit checks, and the consent screen says so. A package that is only YAML runs inside
   the kit's checks.
 - The shell's app summary (the catalogue reader's) carries the needs as `permission_folders`.
+
+### How the folders are approved and enforced
+
+- **Consent.** Opening an app that asked for folders shows a screen once per session: for each need, what the
+  app wants it for (`purpose`), how much access it asks for, and a button to pick the folder yourself. "Not now"
+  approves nothing and the app still opens. Settings > App permissions lists every need, shows the folder you
+  approved, and revokes it. A package that ships code of its own gets a warning line on both screens.
+- **Enforcement (the kit).** A run may touch the folders the app owns (its projects and data folders and the
+  scratch folder of its runs), a folder you approved with enough access, and a single file you handed it this
+  session (picked in a file dialog, or typed on the command line). That covers every file and folder input,
+  every `file_read` and `file_write` step, every file output, and the MCP `output_path`. Anything else ends the
+  run with one sentence naming the need to approve. A read-only approval refuses a write; a revoke applies to the
+  next file the app touches; `..`, a relative path, an outward symlink and a lookalike folder name are judged on
+  the resolved path.
+- **Hanu can never grant or revoke.** `permissions_grant` and `permissions_revoke` are refused for Hanu even
+  with `confirmed: true`, and Hanu is never told they exist. The grants live in one file under the Hutash
+  storage root, shared by every app.
+- **The honest limit.** The kit enforces this for packages made of declarations. A package with Python or other
+  executable files of its own can reach whatever the process can, whatever the kit checks, which is why
+  `package_check` reports `carries_own_code` and the consent screen says so.

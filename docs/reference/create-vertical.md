@@ -366,6 +366,9 @@ it) something Hanu can offer, all from one declaration in `hutash_workflow/serve
 | Install it (folder or registry id) | `package_install {source}` | `package-install --source S` | write |
 | Remove it | `package_remove {id, type?}` | `package-remove --id ID` | write |
 | Run one of its workflows | `package_run {package, workflow, inputs?}` | `run PACKAGE WORKFLOW --input key=value` | write |
+| See the folders apps asked for and the answers | `permissions_list {app_id?}` | `permissions-list` | read |
+| Approve a folder for an app's need (the user only) | `permissions_grant {app_id, need_id, path}` | `permissions-grant --app-id A --need-id N --path P` | write |
+| Take it back (the user only) | `permissions_revoke {app_id, need_id}` | `permissions-revoke --app-id A --need-id N` | write |
 
 ```bash
 cd <hutash-os>/packages
@@ -395,6 +398,8 @@ inside a vertical folder, or through its `cli_entry.py`. `run` works from anywhe
 - **`package_run`** uses the existing runner with the package's own workflows, its declared settings and the
   models installed on this machine, exactly as `<app> <workflow-id>` does for a vertical. Inputs given as
   strings are converted to each input's declared type; a file input takes a path.
+- **Developer Mode.** Installing or removing a LOCAL FOLDER goes through the OS backend's `/api/dev/*` routes, which now answer 403 in one sentence while Developer Mode is off, and apply the same install gate as the Store (`409`). A registry id uses the Store route and needs no Developer Mode.
+- **Folders.** A package that asks for folders (`permissions.folders`, see the application format) gets its needs recorded as pending when it is installed; `permissions_grant` is how a folder is approved from the command line, and the shell's consent screen is how a person does it in the app. Hanu is refused both grant and revoke, even when confirmed.
 - **Hanu.** None of the package operations is in Hanu's default list. An author who wants Hanu to offer one
   lists it in `hanu_operations`; a write operation then needs the user's second click and the server's
   `confirmed` flag, as every write does.
