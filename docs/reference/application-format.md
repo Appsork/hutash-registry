@@ -1376,7 +1376,7 @@ unit: segment                    # segment | word | word_line (word_line needs `
 events:
   - text: lower                  # none | upper | lower
     vars: {fade: 'max(60, min(220, span_ms // 3))'}
-    tags: 'n2\pos(${centre_x},${subtitle_y})ad(${fade},${fade})'
+    tags: '\an2\pos(${centre_x},${subtitle_y})\fad(${fade},${fade})'
 ```
 
 Numbers are expressions: `+ - * / //`, `min max round int`, `scaled(n)`, `color('#RRGGBB')`, and the names
