@@ -246,6 +246,27 @@ color, per-feature project subfolders), not a shared capability
 resolution mechanism. It has no bearing on how Subs/Podcast/Dub resolve
 `${settings.X_model}`.
 
+**A step can pick its model by a rule.** `model:` may be a mapping instead of a
+string, and the framework routes it from the installed models' own manifests
+(`hutash_workflow/model_rule.py`, reading `capability_options.py`, the same
+lookup the language picker uses, so a language the picker offers is one the run
+can serve):
+
+```yaml
+model:
+  capability: translate                # optional, defaults to the step's capability
+  control: target_lang                 # optional, defaults to target_lang
+  by: ${inputs.target_language}        # required: the value to route
+  prefer: ${settings.translate_model}  # optional: a model the user chose wins
+```
+
+A language no installed model offers is an error naming the capability, control,
+value and what is offered; there is no silent fallback. A malformed rule (unknown
+field, missing `by`) is refused when the workflow loads. A plain `model: id` or
+`${settings.X}` works as before, and `settings_resolver` still works for apps
+that use it. The rule replaces the resolver for the "which model serves this
+language" case.
+
 ---
 
 ## 3. Worked example — hutash-subs, in full
