@@ -1391,3 +1391,13 @@ subtitle_y max_width`, optionally `detect: true` (the preset a video of that sha
 An app with `application/data/styles/` also gets `POST /projects/{id}/transcript` from the kit: it saves
 `transcripts/subtitles.ass` (the styled file, carrying the transcript in ASS comments) and
 `transcripts/subtitles.srt`. Body: `segments` (with word timings), optional `style_id` and `platform`.
+
+## Export as a workflow
+
+The caption export is a workflow run, not a route: `render-styled.yaml` (`get_dimensions` probes the
+frame so `platform: auto` lays out for the real video, `formatter` writes the ASS, `file_write`,
+`ffmpeg` `burn_subtitles_ass` with `preset: speed`) and `render-plain.yaml` (`file_write` of the SRT,
+`ffmpeg` `burn_subtitles`). Both stream progress when a listener is attached, and give the same
+subtitle text and the same ffmpeg arguments as hutash-subs' `/export/mp4` for every style and platform
+preset (`tests/unit/backend/test_render_workflow_parity.py`). A `type: json` input sent as a multipart
+field is parsed as JSON, so a run that carries a video can also carry a transcript.
