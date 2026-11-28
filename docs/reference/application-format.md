@@ -76,6 +76,7 @@ error signal from a malformed vertical.yaml; there isn't one.**
 | `layout` | vertical_config.py:169 | no | `{}` (legacy, pre-`pages` single-workspace shape) |
 | `settings` | vertical_config.py:187 | no | `{}` |
 | `project` | vertical_config.py:62,104,140 | no | see below |
+| `hanu_operations` | vertical_config.py (`get_hanu_operations`) | no | absent: the read operations; `[]`: none; at most 8 are offered |
 | `setup` | vertical_config.py:195-228 | no | `{}` |
 | `ui_overrides` | vertical_config.py:191 | no | `{}` — legacy, superseded by widget-level `customWidgets` |
 

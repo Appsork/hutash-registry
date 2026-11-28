@@ -601,6 +601,12 @@ see for exactly that reason — `Viewing: V01 kokoro v2 · editor page · 9
 segments` — because an assistant whose context is invisible is one the
 user cannot reason about.
 
+**It can name an operation, not only a workflow.** The action the server returns is either
+`{workflow, label}` or `{operation, arguments, risk, label}`. An operation button calls the MCP door and
+shows the answer in the chat; a `risk: "write"` one shows what will change and needs Confirm (a second
+click) before anything is sent. What is offered comes from the `hanu_operations` key in `vertical.yaml`
+(default: the read operations, at most 8).
+
 **The prompt is built on the BACKEND**, not here. The system prompt names
 the workflows this app can run, and that list already exists server-side.
 Assembling it in the widget would be a second copy of the app's own
