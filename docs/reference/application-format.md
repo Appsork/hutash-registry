@@ -1503,3 +1503,10 @@ tasks:
 `enforce`, the default, and `warn`. In `warn` mode the path guard logs the refusal and allows the path. It is
 a **temporary** switch for the first release, so a file route nobody thought of cannot lock a user out while
 it is found; only the exact word `warn` turns the guard down, and a setting that cannot be read means `enforce`.
+
+### Refused paths and "Allow this file"
+
+When the guard refuses a run, the result carries `denied: {path, access, kind}` beside the one-sentence `error`.
+The app shows the sentence and an **Allow this file** or **Allow this folder** button. The button calls the
+user's own routes, `POST /permissions/files` or `POST /permissions/folders` (this session only, never a whole
+drive), and repeats the run. These routes are deliberately not operations, so an assistant cannot reach them.
