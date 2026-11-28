@@ -256,7 +256,7 @@ can serve):
 model:
   capability: translate                # optional, defaults to the step's capability
   control: target_lang                 # optional, defaults to target_lang
-  by: ${inputs.target_language}        # required: the value to route
+  by: ${inputs.target_lang}        # required: the value to route
   prefer: ${settings.translate_model}  # optional: a model the user chose wins
 ```
 
