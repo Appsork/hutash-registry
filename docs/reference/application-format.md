@@ -1402,3 +1402,31 @@ frame so `platform: auto` lays out for the real video, `formatter` writes the AS
 subtitle text and the same ffmpeg arguments as hutash-subs' `/export/mp4` for every style and platform
 preset (`tests/unit/backend/test_render_workflow_parity.py`). A `type: json` input sent as a multipart
 field is parsed as JSON, so a run that carries a video can also carry a transcript.
+
+## App permissions: folders
+
+A package that needs to read or write a folder of the user's says so in `manifest.yaml`. It never says where:
+the user picks the folder on their own machine, once, and the shell records the grant.
+
+```yaml
+permissions:
+  ids: [clipboard.read]            # optional; the plain list form (`permissions: [clipboard.read]`) is still valid
+  folders:
+    - id: inbox                    # the package's own short name for the need: a-z, 0-9, hyphen
+      purpose: Where your recordings are kept     # one sentence, shown on the consent screen
+      access: read                 # read | readwrite
+    - id: subtitles
+      purpose: Where the finished subtitle files go
+      access: readwrite
+```
+
+- A need has exactly `id`, `purpose` and `access`. A `path` (or any other key) is an error: `package_check`
+  reports `permissions.folders-invalid` with the entry and the reason. Ids are unique within a package; a package
+  may ask for at most 16 folders.
+- A file the user picks in a file dialog (or sends from the file manager) is a one-time grant for that file, so an
+  app that only works on files the user hands it declares nothing.
+- `package_check` also reports `folders` (the needs it read), `carries_own_code` and `own_code_files` (a short
+  list; `own_code_count` is the total). A package with Python or other executable files of its own can do whatever
+  that code does, whatever the kit checks, and the consent screen says so. A package that is only YAML runs inside
+  the kit's checks.
+- The shell's app summary (the catalogue reader's) carries the needs as `permission_folders`.
