@@ -1474,3 +1474,25 @@ triggers:
   folder, `hutash-output` inside the folder by default), the first hard error stops the batch cleanly, and one
   JSON line is printed per file. It needs a folder the user approved for the package; only a person typing
   `--i-own-this-folder` on the command line can hand a folder over for one run, and that is logged.
+
+## Tasks (vertical.yaml)
+
+The shell's home screen shows what an app can do as plain-word cards, grouped by app. An app may declare them
+in `application/vertical.yaml`:
+
+```yaml
+tasks:
+  - title: Turn a recording into text           # plain words, up to 60 characters
+    description: Pick an audio file and get a transcript   # one line, up to 160
+    icon: mic                                   # an icon name; optional
+    opens: transcribe                           # a page id or workflow id of this same app
+```
+
+- `tasks` is optional. An app that declares none gets one task per card in its `workflows:` list (label,
+  description and icon of the card, opening that workflow), so nothing published before this field existed
+  needs to change.
+- `title` and `opens` are required; `opens` must be the id of a page in `pages:` or a workflow in `workflows:`.
+  `package_check` reports a malformed task or an `opens` that matches nothing as an error, and returns the
+  tasks the shell will show (`tasks`) and whether the app declared them (`tasks_declared`).
+- At most 12 tasks. The catalogue entry's `tasks` (copied from `vertical.yaml` when the package is published)
+  is what the shell reads for an app that is not running.
