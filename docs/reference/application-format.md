@@ -1510,3 +1510,14 @@ When the guard refuses a run, the result carries `denied: {path, access, kind}` 
 The app shows the sentence and an **Allow this file** or **Allow this folder** button. The button calls the
 user's own routes, `POST /permissions/files` or `POST /permissions/folders` (this session only, never a whole
 drive), and repeats the run. These routes are deliberately not operations, so an assistant cannot reach them.
+
+### How a task opens the right place (the open hint)
+
+A task card's `opens` is a page id or a workflow id of the same app. The shell does not know which, so it sends
+both as one hint, `{page, workflow, prefill?}`, and the app resolves it: a page id wins; a workflow id goes to
+the first visible page that runs it (`workflow:` or `plain_workflow:` in a widget); an id the app does not have
+changes nothing. A fresh open carries the hint in the URL fragment (`hutash_open=<json>`, read once and removed
+by the kit, like the session token); an app that is already open gets a `hutash:open-hint` message from its
+parent frame, and says `hutash:open-hint-ready` once it is listening so a hint sent while it was loading is not
+lost. A hint carries no path, token or command, and a page that guards unsaved work still asks first. `prefill`
+is a question put in the app's Hanu box, ready to send; it is never sent for the user.
