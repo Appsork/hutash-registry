@@ -1524,6 +1524,8 @@ button stays disabled until the open project HAS stored media.
 | `style_input` | string | `"style_id"` | Workflow input holding the caption style |
 | `platform_input` | string | `"platform"` | Workflow input holding the platform |
 | `styled_format` | string | `"mp4"` | Format promoted to first and preselected once a style is chosen |
+| `workflow` | string | none | Workflow that renders a chosen caption style into a video. Named, the export runs it (progress, outputs, the project's own video when the page holds none) and keeps the result in the project; not named, the app's own export route runs, as before |
+| `plain_workflow` | string | none | The same for the plain burn-in when no style is chosen |
 | `output` | string | — | Which output to export |
 
 **`preview_lines` sizes the box; it does not truncate the content.** It
