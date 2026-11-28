@@ -366,6 +366,7 @@ it) something Hanu can offer, all from one declaration in `hutash_workflow/serve
 | Install it (folder or registry id) | `package_install {source}` | `package-install --source S` | write |
 | Remove it | `package_remove {id, type?}` | `package-remove --id ID` | write |
 | Run one of its workflows | `package_run {package, workflow, inputs?}` | `run PACKAGE WORKFLOW --input key=value` | write |
+| Run a workflow once per file in a folder | `package_run_folder {package, workflow, folder, accepts?, output_folder?}` | `run-folder PACKAGE WORKFLOW --folder PATH` | write |
 | See the folders apps asked for and the answers | `permissions_list {app_id?}` | `permissions-list` | read |
 | Approve a folder for an app's need (the user only) | `permissions_grant {app_id, need_id, path}` | `permissions-grant --app-id A --need-id N --path P` | write |
 | Take it back (the user only) | `permissions_revoke {app_id, need_id}` | `permissions-revoke --app-id A --need-id N` | write |

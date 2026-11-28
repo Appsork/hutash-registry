@@ -1450,3 +1450,27 @@ permissions:
 - **The honest limit.** The kit enforces this for packages made of declarations. A package with Python or other
   executable files of its own can reach whatever the process can, whatever the kit checks, which is why
   `package_check` reports `carries_own_code` and the consent screen says so.
+
+## Triggers
+
+A package may declare triggers that start one of its workflows without opening the app. Every trigger is
+**off** until the user turns it on in Settings; the package declares what it could do, the user decides.
+
+```yaml
+triggers:
+  - id: watch                      # lowercase letters, digits, hyphens
+    kind: folder                   # folder | file_menu | hotkey
+    workflow: transcribe           # one of the package's own workflows
+    accepts: [.wav, .mp3]          # file extensions (folder and file_menu)
+    label: Transcribe new recordings
+```
+
+- `folder` and `file_menu` need a workflow with exactly one input of type `file`; a `hotkey` needs exactly one
+  input of type `text` or `file`. `package_check` reports a missing workflow or the wrong inputs as errors.
+- A trigger never carries a path. The folder to watch is chosen by the user and is a folder grant like any other.
+- At most 8 triggers; `label` is at most 60 characters.
+- **Folder mode** runs the workflow once per matching file: `hutash-workflow run-folder PACKAGE WORKFLOW --folder PATH`
+  or the `package_run_folder` operation. Files already done are skipped (a `.hutash-done.json` list in the output
+  folder, `hutash-output` inside the folder by default), the first hard error stops the batch cleanly, and one
+  JSON line is printed per file. It needs a folder the user approved for the package; only a person typing
+  `--i-own-this-folder` on the command line can hand a folder over for one run, and that is logged.
