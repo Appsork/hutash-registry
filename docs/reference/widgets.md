@@ -1152,6 +1152,7 @@ app and 50rem in another.
 | `capability_labels` | object | `{}` | Human name per capability id |
 | `show_all` | boolean | `true` | Offer the "Show all models" switch. `false` leaves it out |
 | `show_all_label` | string | `Show all models` | The switch's label |
+| `group_by` | string | none | A model-card field (for example `languages`) that the `list_model_packs` operation groups models by, over MCP and the CLI. The page itself does not read it yet |
 
 **"Show all models" widens the view, never the app.** The switch is a
 `toggle` (a yes/no), off by default and off again on every fresh load: it
