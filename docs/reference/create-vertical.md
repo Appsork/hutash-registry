@@ -371,11 +371,31 @@ it) something Hanu can offer, all from one declaration in `hutash_workflow/serve
 | Approve a folder for an app's need (the user only) | `permissions_grant {app_id, need_id, path}` | `permissions-grant --app-id A --need-id N --path P` | write |
 | Take it back (the user only) | `permissions_revoke {app_id, need_id}` | `permissions-revoke --app-id A --need-id N` | write |
 
+The real command line is `hutash package ...` and `hutash permissions list`, part of the `hutash` program that
+ships with Hutash OS. Each is the operation of the same name behind the OS backend (`POST
+/api/operations/<name>`), so Hutash OS must be running, and they do exactly what the table above says:
+
+```bash
+hutash package new     --path ~/apps/talk-notes --id talk-notes --name "Talk Notes"
+hutash package check   --path ~/apps/talk-notes
+hutash package install --source ~/apps/talk-notes
+hutash package run     --package ~/apps/talk-notes --workflow transcribe --input file=talk.wav --input source_lang=en
+hutash package list
+hutash permissions list
+```
+
+Flags are the operation's argument names (`--path`, `--id`, `--source`, `--package`, `--workflow`, `--folder`,
+`--accepts`, `--output-folder`, `--app-id`); `--input KEY=VALUE` repeats for the inputs of a run; `--json`
+(or a pipe) prints the answer as JSON, a terminal gets a short table. Approving a folder is not a command
+there: it is yours to do in Settings, App permissions. See the `hutash` CLI reference in the engine docs.
+
+For developers working inside this repository the Python form still works and does the same thing without
+the OS backend being needed for everything but install and remove:
+
 ```bash
 cd <hutash-os>/packages
 python -m hutash_workflow package-new   --path ~/apps/talk-notes --id talk-notes --name "Talk Notes"
 python -m hutash_workflow package-check --path ~/apps/talk-notes
-python -m hutash_workflow package-install --source ~/apps/talk-notes
 python -m hutash_workflow run ~/apps/talk-notes transcribe --input file=talk.wav --input source_lang=en
 ```
 
