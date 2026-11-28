@@ -1549,6 +1549,9 @@ notes could not be exported at all.
 
 The download is named after the open project (`Interview.srt`).
 
+The text it saves goes through the shared `POST /projects/{id}/files` (a path inside the project, at most 8 MiB of
+text, answered 413 above that; a path that leaves the folder, by `..`, an absolute path or a symlink, is refused).
+
 ONE action, and it writes to disk. **This is a desktop app.** An export
 lands in the open project's folder; nothing is handed to a browser to
 drop in `~/Downloads`, separated from the project it belongs to. The
