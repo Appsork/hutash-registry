@@ -1496,3 +1496,10 @@ tasks:
   tasks the shell will show (`tasks`) and whether the app declared them (`tasks_declared`).
 - At most 12 tasks. The catalogue entry's `tasks` (copied from `vertical.yaml` when the package is published)
   is what the shell reads for an app that is not running.
+
+### The file guard switch
+
+`app:file_guard` is a setting (or the environment variable `HUTASH_FILE_GUARD`, which wins) with two values:
+`enforce`, the default, and `warn`. In `warn` mode the path guard logs the refusal and allows the path. It is
+a **temporary** switch for the first release, so a file route nobody thought of cannot lock a user out while
+it is found; only the exact word `warn` turns the guard down, and a setting that cannot be read means `enforce`.
