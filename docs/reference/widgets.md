@@ -327,6 +327,14 @@ fallbacks instead of a picker with nothing pickable in it:
 
 ---
 
+### Workflow field: `model:` as a rule (not a widget)
+
+A workflow capability step names its model by `model: ${settings.X}`, a plain id, or a RULE
+`{capability?, control?, by, prefer?}` (see `docs/reference/application-format.md`). With a rule the
+framework routes `by` (for example `${inputs.target_language}`) to the installed model whose manifest
+offers that value, so a vertical needs no `settings_resolver` for per-language models. `model_selector`
+stays the widget for a user's explicit choice; wire it as `prefer:`.
+
 ## Media widgets
 
 These share `MediaContext`: playback position and the segment list. That
