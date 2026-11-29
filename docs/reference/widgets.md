@@ -1137,6 +1137,17 @@ the fact the user actually needs. The menu is portalled to `<body>` so a
 card's own overflow cannot clip it, and closes on outside click, Escape
 or scroll.
 
+### `ModelsView` (the shared models screen)
+
+Not a YAML widget: the ONE models screen, written once from Studio's Marketplace (`src/models/ModelsView.tsx`,
+card in `src/models/modelRow.tsx`, styles `hv-models*` / `hv-model-card*`). `models_page` is this view with scope
+`app`; the Store's Models tab is this view with scope `all`; Studio's own page becomes scope `studio` in a later
+run. It holds no data: `groups`, `installs` and the four actions come in as props. Props: `scope`, `groups`,
+`capabilities` (order and subset), `labels`, `installs`, `removing`, `onInstall/onCancel/onDismiss/onRemove`,
+`error/onRetry/onDismissError`, `showAll` (the switch, app scope), `filter` (a labelled capability select that
+shows its value, scope all), `groupExtra` (the app's "Used by this app" chooser), `loadUninstallWarning`,
+`emptyHint`. A screen that lists models uses it; it does not draw its own model card.
+
 ### `models_page`
 
 The marketplace, grouped by the capabilities the manifest declares. A capability the app locks in `vertical.yaml` (`models: {cap: {lock: [...]}}`) lists only its locked models, and the setup gate names a locked model the catalogue does not list. Its
