@@ -501,7 +501,7 @@ a checked invariant.
 whole page — `capability_labels` on the former is the only thing this
 vertical customizes (`show_all: false` removes its "Show all models"
 switch, `show_all_label` renames it); the widget itself sources the actual marketplace
-data. `hanu_panel` takes no props at all — Hanu reads the open
+data. `hanu_panel` (the standalone panel; embedded in the shell, the shell's one Hanu replaces it, see create-vertical.md) takes no props at all — Hanu reads the open
 project, the visible transcript, and the current page from context
 server-side rather than being told anything here.
 

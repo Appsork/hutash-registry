@@ -591,6 +591,11 @@ a label saying "Hanu" is one more thing for the next reader to reconcile.
 | `placeholder` | string | `"Ask about this project…"` | Composer hint |
 | `empty_text` | string | see below | Shown before the first question |
 
+**Embedded, this widget is not shown (run 4).** In the shell there is one Hanu, the shell's docked panel, so the
+kit's header toggle, rail entry and Ctrl+Shift+H post `hutash:open-hanu` to the shell and dock nothing here.
+The kit also answers `hutash-os:context-request` with `{page, project, unsaved}` (`contexts/hanuContextReply.tsx`)
+so the shell's chip can say where Hanu is helping. Standalone, everything below is unchanged.
+
 **The context is READ, never passed in.** The open project comes from the
 workflow inputs, the transcript size from `MediaContext`, the current
 page from `NavigationContext`. A widget that had to be told what the user
