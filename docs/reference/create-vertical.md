@@ -179,6 +179,22 @@ Two rules that matter for a first vertical:
   Settings) page at all put `generated_pages: {models: false}` (or
   `settings: false`) in `vertical.yaml`.
 
+**Locking a feature to named models (optional).** By default your app may use any installed model that offers a
+capability. To restrict one capability to specific model packages, add a `models:` block to `vertical.yaml`:
+
+```yaml
+models:
+  transcribe:                      # a capability listed in capabilities_needed
+    lock: [whisper-large-v3]       # only these model packages may serve it
+```
+
+With a lock, the Models page lists only the locked models, a run uses only a locked model that is installed (a
+different pick in Settings is ignored; a model a `model:` rule routed to outside the lock is an error), and the
+first-launch gate says which locked model is missing and sends the person to Store > Models. `hutash package check`
+reports `models.invalid` for a malformed block and `models.capability-unknown` for a lock on a capability the app does
+not declare. Where a model comes from: every "install a model" link in Hutash opens Store > Models filtered to the
+capability; there is no raw Hugging Face or CivitAI browsing.
+
 **Model pickers are generated.** The Settings page gets one model picker per
 capability in `capabilities_needed`, keyed `<capability>_model` (`stt_model`,
 `translate_model`, `llm_model`), labelled and described for you. You do not
