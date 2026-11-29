@@ -1473,6 +1473,8 @@ triggers:
   when the app is installed, the user switched it on, and a model for the capability of its workflow's model step is
   installed (T3). Otherwise Settings > Triggers shows "Needs a <capability> model" with an Install button and the switch
   stays off; an Explorer entry whose model was removed is taken away.
+- When two installed apps offer a right-click trigger with the same label for a shared file type, the menu shows each
+  as `<label> (<App name>)` (T6).
 - **Folder mode** runs the workflow once per matching file: `hutash-workflow run-folder PACKAGE WORKFLOW --folder PATH`
   or the `package_run_folder` operation. Files already done are skipped (a `.hutash-done.json` list in the output
   folder, `hutash-output` inside the folder by default), the first hard error stops the batch cleanly, and one
