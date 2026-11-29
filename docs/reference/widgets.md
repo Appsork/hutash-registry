@@ -1139,7 +1139,7 @@ or scroll.
 
 ### `models_page`
 
-The marketplace, grouped by the capabilities the manifest declares. Its
+The marketplace, grouped by the capabilities the manifest declares. A capability the app locks in `vertical.yaml` (`models: {cap: {lock: [...]}}`) lists only its locked models, and the setup gate names a locked model the catalogue does not list. Its
 card is Studio's marketplace card, deliberately: same anatomy (icon |
 body | status | action), same badge treatment, same compatibility call.
 

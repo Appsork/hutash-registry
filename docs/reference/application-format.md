@@ -77,6 +77,7 @@ error signal from a malformed vertical.yaml; there isn't one.**
 | `settings` | vertical_config.py:187 | no | `{}` |
 | `project` | vertical_config.py:62,104,140 | no | see below |
 | `hanu_operations` | vertical_config.py (`get_hanu_operations`) | no | absent: the read operations; `[]`: none; at most 8 are offered |
+| `models` | vertical_config.py (`get_model_locks`) | no | `{}` (no locks) |
 | `setup` | vertical_config.py:195-228 | no | `{}` |
 | `ui_overrides` | vertical_config.py:191 | no | `{}` — legacy, superseded by widget-level `customWidgets` |
 
@@ -89,6 +90,11 @@ is not `pages:`, which lists the pages the vertical declares itself.
 capability in the manifest's `capabilities_needed`, keyed `<capability>_model`.
 A key declared here is used as written (replaced whole); an undeclared one is
 generated. See `REGISTRY.md` → `settings_page`.
+
+`models`: `{<capability>: {lock: [model package id, ...]}}`. A lock limits that capability to the named model
+packages: the Models page lists only them, a run uses only a locked model that is installed, and the setup gate names a
+locked model that is missing. Read by `hutash_workflow/model_locks.py`; a lock on a capability the manifest does not
+declare is dropped at run time and is an error (`models.capability-unknown`) in `package check`. Absent means no lock.
 
 `app`: `{title?: string, description?: string}` — the OS shell's app
 chrome (window/tab title, subtitle). Nothing else reads it.
