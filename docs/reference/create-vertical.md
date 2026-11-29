@@ -342,6 +342,24 @@ chat. There is no tool-call loop.
   `via: "hanu"` and no `confirmed: true` is answered 409 and changes nothing. Scripts and MCP clients
   that do not say `via: "hanu"` are not asked.
 
+**One Hanu (run 4).** There is exactly one Hanu: the shell's docked panel. An app has no chat of its own and
+contributes two things, never UI:
+
+- **Actions.** What `GET /api/v1/hanu/operations` returns (the operations of `hanu_operations`, else the read
+  ones; a `hanu_never` operation is never listed). The panel reads it through the app's own door, runs a chosen one
+  with `via: "hanu"` and `confirmed: true` only after the user's click, and shows the app's own refusal sentence.
+- **A context snapshot.** The kit answers the shell's `hutash-os:context-request` message with
+  `{page, project, unsaved}` (short strings and a flag; no file paths, nothing the user typed). The panel shows
+  it in its chip and sends it with each question as data, never as an instruction.
+
+Embedded in the shell, the app's Hanu page, header toggle and Ctrl+Shift+H post `hutash:open-hanu` to the shell
+instead of opening a chat of their own; standalone (its own window) the kit still shows its docked panel. The
+panel keeps one conversation per context (Home, an app, an app's open project), the last 10 each, with New chat
+and an Earlier chats list. Without a language model it still answers "what can you do / which features" from the
+apps' tasks and says in one sentence where to install a model for anything else. Three modes (ask every time,
+auto for safe actions, chat only) are enforced on the server, and granting or revoking a permission is refused
+in every mode.
+
 **Model packs.** `list_model_packs` groups models by a card field (for example `languages`), taken from
 its `tag` argument or from the `group_by` prop of the `models_page` widget in `vertical.yaml`.
 
@@ -367,6 +385,7 @@ it) something Hanu can offer, all from one declaration in `hutash_workflow/serve
 | Remove it | `package_remove {id, type?}` | `package-remove --id ID` | write |
 | Run one of its workflows | `package_run {package, workflow, inputs?}` | `run PACKAGE WORKFLOW --input key=value` | write |
 | Run a workflow once per file in a folder | `package_run_folder {package, workflow, folder, accepts?, output_folder?}` | `run-folder PACKAGE WORKFLOW --folder PATH` | write |
+| Read a generated reference of an installed app (tasks, triggers, folders, workflows with inputs, operations, commands) | `app_reference {id}` | `hutash app info ID` | read |
 | See the folders apps asked for and the answers | `permissions_list {app_id?}` | `permissions-list` | read |
 | Approve a folder for an app's need (the user only) | `permissions_grant {app_id, need_id, path}` | `permissions-grant --app-id A --need-id N --path P` | write |
 | Take it back (the user only) | `permissions_revoke {app_id, need_id}` | `permissions-revoke --app-id A --need-id N` | write |
