@@ -1465,8 +1465,10 @@ triggers:
     label: Transcribe new recordings
 ```
 
-- `folder` and `file_menu` need a workflow with exactly one input of type `file`; a `hotkey` needs exactly one
-  input of type `text` or `file`. `package_check` reports a missing workflow or the wrong inputs as errors.
+- `folder` and `file_menu` need a workflow with exactly one input of type `file`; a `hotkey` hands the workflow
+  the text the user has copied, so it needs exactly one input of type `text` and no `file` input (run 4, E2). The user
+  records the key combination in Settings > Triggers; the answer appears in a notification with Copy and Open in app
+  and nothing is saved. `package_check` reports a missing workflow or the wrong inputs as errors.
 - A trigger never carries a path. The folder to watch is chosen by the user and is a folder grant like any other.
 - At most 3 triggers per app (run 4, T4); only a vertical app (one with `application/vertical.yaml`) may declare them (T1); `label` is at most 60 characters.
 - A trigger takes no options at click time: it runs with the app's own Automatic settings (T2). It is **ready** only
