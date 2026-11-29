@@ -1469,6 +1469,10 @@ triggers:
   input of type `text` or `file`. `package_check` reports a missing workflow or the wrong inputs as errors.
 - A trigger never carries a path. The folder to watch is chosen by the user and is a folder grant like any other.
 - At most 3 triggers per app (run 4, T4); only a vertical app (one with `application/vertical.yaml`) may declare them (T1); `label` is at most 60 characters.
+- A trigger takes no options at click time: it runs with the app's own Automatic settings (T2). It is **ready** only
+  when the app is installed, the user switched it on, and a model for the capability of its workflow's model step is
+  installed (T3). Otherwise Settings > Triggers shows "Needs a <capability> model" with an Install button and the switch
+  stays off; an Explorer entry whose model was removed is taken away.
 - **Folder mode** runs the workflow once per matching file: `hutash-workflow run-folder PACKAGE WORKFLOW --folder PATH`
   or the `package_run_folder` operation. Files already done are skipped (a `.hutash-done.json` list in the output
   folder, `hutash-output` inside the folder by default), the first hard error stops the batch cleanly, and one
