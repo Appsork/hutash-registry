@@ -184,6 +184,8 @@ block; there is no separate settings-page-layout YAML.
 
 ## 2. Capability / `model_selector` resolution — full runtime trace
 
+> **Order of precedence (run 5B).** For a capability step with no explicit model: the app's `models:` lock (filters the choice), then the app's own `<capability>_model` setting when the user chose one, then the OS default (`default_model.<capability>`, Hutash OS Settings > Default models), then Automatic: the first installed model, in the engine's catalogue order. A saved choice that is not installed counts as Automatic. `hutash_workflow/os_defaults.py` reads the OS default; `capability_step.execute` applies the order.
+
 How a vertical asks for "whatever is installed that can transcribe"
 without ever naming a specific model, traced end to end:
 
