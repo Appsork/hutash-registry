@@ -195,6 +195,29 @@ reports `models.invalid` for a malformed block and `models.capability-unknown` f
 not declare. Where a model comes from: every "install a model" link in Hutash opens Store > Models filtered to the
 capability; there is no raw Hugging Face or CivitAI browsing.
 
+**The UI rule (one component library).** Every screen is drawn from the shared component library and from nothing
+else. The OS screens (Home, Store, Settings, the side panels) are written in the shell's code; an app's screens are
+widgets configured by `vertical.yaml`. Both use the same cards, tabs, selects that show their current value, buttons,
+model cards and progress bars (`hutash_vertical_ui`, listed in `REGISTRY.md`). A screen never hand-draws a control:
+a yes/no is a `toggle`, one of two or three is radio cards, one of four or more is a labelled select, an action is an
+`action_button`. The Store and the Settings pages are checked by a test that fails on a native select or an unstyled
+button.
+
+**One models screen, three scopes.** Studio's Marketplace is the design for models everywhere, written once as
+`ModelsView` in the kit. Its scopes decide only what it is handed: `all` is the Store's Models tab (every curated
+model, with a labelled capability filter), `app` is your app's Models page (only the capabilities your manifest
+declares, and only the models a `models:` lock allows), and `studio` is Studio's own page (run 6). You do not write it;
+`models_page` is generated for you.
+
+**Which model a run uses.** In this order: the model your `models:` lock allows, then the model the user picked inside
+your app (the generated `<capability>_model` setting) if they changed it, then the default the user chose in Hutash OS
+Settings > Default models, then Automatic (the first installed model for the capability). The OS default is read by
+the shared runner; your app keeps no copy of it. Chat keeps its own setting.
+
+**Hutash OS Settings, in order:** General, Hardware, Engine, Storage, Default models, Hanu, Keys and permissions,
+Triggers, Developer (while Developer Mode is on), About. Settings that every app would need (default models, keys,
+permissions) live there and nowhere else; an app's own settings are small and live inside the app.
+
 **Model pickers are generated.** The Settings page gets one model picker per
 capability in `capabilities_needed`, keyed `<capability>_model` (`stt_model`,
 `translate_model`, `llm_model`), labelled and described for you. You do not
