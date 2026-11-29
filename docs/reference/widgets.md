@@ -1137,6 +1137,16 @@ the fact the user actually needs. The menu is portalled to `<body>` so a
 card's own overflow cannot clip it, and closes on outside click, Escape
 or scroll.
 
+### Shared controls: `Tabs`, `SelectField`, `ToggleSwitch`, `hv-btn`, `hv-model-card`
+
+Not YAML widgets: the components the OS screens (Store, Settings, side panels) and apps both draw from, so no
+screen hand-draws a control (run 5B, U1). `Tabs` (`src/components/Tabs.tsx`): a real tablist, arrow keys,
+`label`, `tabs`, `selected`, `onSelect`. `SelectField` (`src/components/SelectField.tsx`): a labelled select
+that always shows its current value. `ToggleSwitch` (yes/no). Buttons are `hv-btn` with `--primary`,
+`--secondary`, `--ghost`, `--danger`. The card is `hv-model-card` (icon | body | status | action): a model and an
+app in the Store are the same card. `src/components/sharedControls.guard.test.ts` in the shell fails on a native
+`<select>` or a `<button>` with no class in the Store, Settings and side panels.
+
 ### `ModelsView` (the shared models screen)
 
 Not a YAML widget: the ONE models screen, written once from Studio's Marketplace (`src/models/ModelsView.tsx`,
