@@ -1507,7 +1507,10 @@ numbered `(2)`, never overwritten.
   records the key combination in Settings > Triggers; the answer appears in a small popup next to the mouse
   that never takes focus: **Copy**, **Replace** (puts the result on the clipboard and sends Ctrl+V to the program
   you were typing in; Windows first, elsewhere Replace is hidden and the popup says so) and **Open in <app>**.
-  Nothing is saved. Each hotkey trigger has "Copy the result automatically" in Settings > Triggers (on by default). `package_check` reports a missing workflow or the wrong inputs as errors.
+  Nothing is saved. The shortcut works on the **selected text** (run 5E): Hutash remembers the clipboard, sends Ctrl+C to
+  the program in front, and uses what arrived; if nothing new arrived it uses the clipboard as before. Afterwards the old
+  clipboard comes back, unless "Copy the result automatically" is on (then the result replaces it). Windows first; other
+  systems keep clipboard-only. Each hotkey trigger has "Copy the result automatically" in Settings > Triggers (on by default). `package_check` reports a missing workflow or the wrong inputs as errors.
 - A trigger never carries a path. The folder to watch is chosen by the user and is a folder grant like any other.
 - At most 3 triggers per app (run 4, T4); only a vertical app (one with `application/vertical.yaml`) may declare them (T1); `label` is at most 60 characters.
 - A trigger takes no options at click time: it runs with the app's own Automatic settings (T2). It is **ready** only
@@ -1530,6 +1533,18 @@ percent only when the run reports one). When the Hutash window is not in front, 
 announced by a Windows notification (the saved-file sentence, or the one failure sentence); when it is in front,
 the in-window notices speak. Closing the window sends Hutash to the tray (Open Hutash, recent runs, Pause
 triggers, Quit). A trigger never needs to know any of this: it only declares what to run and what it makes.
+
+**One overlay frame (run 5E).** The pill, the hotkey popup, the in-window notices and the Windows notification all
+speak as `<App display name> · <what it is doing>` (for example "Translate · Translating subtitles...") with the
+Hutash mark and the app's logo beside it, drawn by one shared frame. Your app supplies only its `name` and its logo; the
+shell never shows the id. The system notification takes a `.png` or `.ico` named after the app id from the shell's
+`logos` folder when one exists, and otherwise shows the Hutash icon with your name in the title.
+
+**Installed before this version (run 5E).** A trigger whose installed declaration fails today's package rules (for
+example it has no `input` or `output`) is **out of date**: Settings > Triggers and any run say "<App> was installed before
+this version of Hutash. Reinstall it to use this.", its switch stays off, and nothing is started. A Developer Mode install
+also shows the folder to load again in Settings > Developer. Reinstalling from a package that passes `package_check`
+clears it.
 
 ## Tasks (vertical.yaml)
 

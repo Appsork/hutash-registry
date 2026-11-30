@@ -309,6 +309,12 @@ The shell knows no app by name, so anything it must know about yours is declared
 - **Captions.** Caption styles, platforms and the caption overlay are a documented kit widget pack
   (see REGISTRY.md), not part of your app. Use them if you make captions; ignore them if you do not.
 - **Switches.** An on/off setting is always the kit's shared switch; never draw a checkbox for one.
+- **One overlay frame (run 5E).** The pill, hotkey popup, notices and notifications are drawn by the shell with one
+  frame: Hutash mark, your logo, and `<your display name> · <what it is doing>`. You do not draw any overlay; you give
+  your `name` (never rely on the id showing) and a logo. A new overlay in the shell must use `OverlayFrame`, a guard test
+  fails otherwise.
+- **Old installs.** If your declaration fails the current package rules the shell says "<App> was installed before this
+  version of Hutash. Reinstall it to use this." and runs nothing. Run `package_check` before you ship.
 
 The full field list is in `application-format.md`; the rules these follow are in `PRINCIPLES.md`.
 
