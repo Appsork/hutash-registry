@@ -1823,3 +1823,7 @@ that lists a prop the code ignores is worse than no registry.
 **11. Test the failure paths.** The happy path is the easy half. Test
 what happens with no data, no project, no network, and no permission —
 those are the states users meet.
+
+**Score scale (run 6A).** A model's score is shown on one scale everywhere: 0 to 10, one decimal (`7.5`), and an em dash when
+there is none. Fit ("can run here") is a `status_badge` built from the OS fit service (`GET /api/fit`): the widgets draw
+its `compatibility`, `performance` and `note`; none computes them.
