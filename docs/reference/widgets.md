@@ -84,6 +84,11 @@ that is saved somewhere) it flips at once, shows a spinner while saving, and
 flips back with the one sentence of what went wrong if the save fails; a
 plain callback just reports the value. It takes `disabled`.
 
+**Captions pack (documented, run 5D).** `video_player` (caption overlay), `style_picker`,
+`export_controls` (with `workflow:` for a caption style) and the caption styles/platforms
+(`captionStyles`, `captionLayout`) are the shared kit's subtitle-domain pack. They live in the kit on purpose,
+are keyed to no app, and any app that makes captions uses them. Nothing else in the kit is subtitle-specific.
+
 **Several items for one action → checkboxes.** Added 2026-09-14 for the
 first-launch gate's "Install selected": the user picks which capabilities to
 install and then acts once. A `toggle` is a SETTING — flipping it changes
