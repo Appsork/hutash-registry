@@ -190,9 +190,9 @@ models:
 
 With a lock, the Models page lists only the locked models, a run uses only a locked model that is installed (a
 different pick in Settings is ignored; a model a `model:` rule routed to outside the lock is an error), and the
-first-launch gate says which locked model is missing and sends the person to Store > Models. `hutash package check`
+first-launch gate says which locked model is missing and sends the person to the Models page. `hutash package check`
 reports `models.invalid` for a malformed block and `models.capability-unknown` for a lock on a capability the app does
-not declare. Where a model comes from: every "install a model" link in Hutash opens Store > Models filtered to the
+not declare. Where a model comes from: every "install a model" link in Hutash opens the Models page (the Models button in the dock) filtered to the
 capability; there is no raw Hugging Face or CivitAI browsing.
 
 **The UI rule (one component library).** Every screen is drawn from the shared component library and from nothing
@@ -204,7 +204,7 @@ a yes/no is a `toggle`, one of two or three is radio cards, one of four or more 
 button.
 
 **One models screen, three scopes.** Studio's Marketplace is the design for models everywhere, written once as
-`ModelsView` in the kit. Its scopes decide only what it is handed: `all` is the Store's Models tab (every curated
+`ModelsView` in the kit. Its scopes decide only what it is handed: `all` is Hutash OS's Models page (every curated
 model, with a labelled capability filter), `app` is your app's Models page (only the capabilities your manifest
 declares, and only the models a `models:` lock allows), and `studio` is Studio's own page (run 6). You do not write it;
 `models_page` is generated for you.

@@ -1151,7 +1151,7 @@ app in the Store are the same card. `src/components/sharedControls.guard.test.ts
 
 Not a YAML widget: the ONE models screen, written once from Studio's Marketplace (`src/models/ModelsView.tsx`,
 card in `src/models/modelRow.tsx`, styles `hv-models*` / `hv-model-card*`). `models_page` is this view with scope
-`app`; the Store's Models tab is this view with scope `all`; Studio's own page becomes scope `studio` in a later
+`app`; Hutash OS's own Models page (its dock button) is this view with scope `all`; Studio's own page becomes scope `studio` in a later
 run. It holds no data: `groups`, `installs` and the four actions come in as props. Props: `scope`, `groups`,
 `capabilities` (order and subset), `labels`, `installs`, `removing`, `onInstall/onCancel/onDismiss/onRemove`,
 `error/onRetry/onDismissError`, `showAll` (the switch, app scope), `filter` (a labelled capability select that
