@@ -84,6 +84,16 @@ that is saved somewhere) it flips at once, shows a spinner while saving, and
 flips back with the one sentence of what went wrong if the save fails; a
 plain callback just reports the value. It takes `disabled`.
 
+`ToggleSwitch` takes `labelHidden` (run 5E): when the row already shows a title and description beside the switch, `text`
+is the switch's accessible name only (`aria-label`) and is never drawn.
+
+**One overlay frame (run 5E, E2).** Anything the shell shows outside the app's own page (the floating pill, the hotkey
+popup, the in-window run notices) is drawn with `OverlayFrame` (`src/components/common/`): the Hutash mark, the app's
+logo and `"<App display name> · <what it is doing>"` (`overlayTitle`), then the content. Never the app id. The Windows
+notification takes the same title, and the app's png/ico picture when one exists, from `src-tauri/src/notify.rs`
+(`frame`). An app does not draw an overlay; it declares its name and logo and the shell does the rest.
+`sharedControls.guard.test.ts` fails an overlay entry or notice component that does not use the frame.
+
 **Captions pack (documented, run 5D).** `video_player` (caption overlay), `style_picker`,
 `export_controls` (with `workflow:` for a caption style) and the caption styles/platforms
 (`captionStyles`, `captionLayout`) are the shared kit's subtitle-domain pack. They live in the kit on purpose,
