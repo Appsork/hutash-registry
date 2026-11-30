@@ -76,6 +76,14 @@ taste, so the same question always looks the same across every vertical.**
 **Yes/no → `toggle`.** Never a dropdown of Yes/No, never two radio
 cards. The state is readable without opening anything.
 
+**One switch everywhere (run 5D, W6).** `ToggleSwitch` is the only on/off
+control, in the shell and the kit alike; an `<input type="checkbox">` is never
+an on/off setting (`sharedControls.guard.test.ts` fails on one outside the
+list-selection component). When its `onChange` returns a promise (a setting
+that is saved somewhere) it flips at once, shows a spinner while saving, and
+flips back with the one sentence of what went wrong if the save fails; a
+plain callback just reports the value. It takes `disabled`.
+
 **Several items for one action → checkboxes.** Added 2026-09-14 for the
 first-launch gate's "Install selected": the user picks which capabilities to
 install and then acts once. A `toggle` is a SETTING — flipping it changes
