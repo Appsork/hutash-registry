@@ -293,6 +293,25 @@ A value no installed model offers is an error naming it. `hutash-translate` (a s
 this one, created from this template) is the worked example: three workflows, one identical rule,
 no Python. See `application-format.md` for every field of the rule.
 
+## 3b. What the shell needs from you (run 5D)
+
+The shell knows no app by name, so anything it must know about yours is declared:
+
+- **Triggers** declare their `input` (the workflow input that receives the file or text) and their `output`
+  (`use`, `type`, `name`). Nothing is guessed from input names or from what the result looks like.
+- **`dock: {label, order}`**, **`ui.frame_query`** and **`ui.ready_path`** in `manifest.yaml` are the only way an app
+  gets a dock button, a frame query or a ready probe.
+- **`cli_name`** (optional) is your word on the command line; the default is the id without `hutash-`.
+- **`python_exception: "<reason>"`** is how a vertical that really needs its own Python says so.
+- Right-click and hotkey runs are background work: no window opens, a small pill shows progress, a Windows
+  notification announces a finished right-click run when Hutash is not in front, and a hotkey run ends in a popup
+  at the mouse (Copy, Replace, Open in your app). You do nothing for any of it.
+- **Captions.** Caption styles, platforms and the caption overlay are a documented kit widget pack
+  (see REGISTRY.md), not part of your app. Use them if you make captions; ignore them if you do not.
+- **Switches.** An on/off setting is always the kit's shared switch; never draw a checkbox for one.
+
+The full field list is in `application-format.md`; the rules these follow are in `PRINCIPLES.md`.
+
 ## 4. The Python side — none
 
 There is nothing to write. `create_app(root=<repo>)` reads `manifest.yaml`

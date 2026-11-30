@@ -1099,6 +1099,18 @@ full; this table calls out what changes for an application.)
 | `source` (`{repo, commit}`) | An application's actual code pin, for a git-sourced app. **Developer Mode always overwrites this** to `{type: local, path: <picked folder>}` regardless of what the file declares (`dev_packages.parse_local_application`) — loading a local folder always means "run THIS folder," never whatever the manifest's own `source:` says. |
 | `ui` (opaque map) | **Not the pipeline's UI contract.** `package-types.md` calls a `ui:`/`capabilities:` block "Forbidden" for an application — but the real, currently-shipped `hutash-subs/manifest.yaml` declares `ui: {display_name, icon, category}` anyway. The shared parser stores it into `PackageSpec.UI` regardless of type (nothing rejects it), and this session found no code path on the hutash-os side that reads those three keys back out for an app — an open question (consumed somewhere, or vestigial) rather than one resolved here. |
 
+### Shell-facing manifest fields (run 5D)
+
+The shell reads these from `manifest.yaml`; it keeps no list of apps. All are optional.
+
+| Field | Meaning |
+|---|---|
+| `dock: {label, order}` | Pins the app to the dock under that label, in that order. Studio is pinned this way; nothing else about it is special. |
+| `ui.frame_query` | A query string added to the app's frame address (Studio declares `managed=1`). Default: none. |
+| `ui.ready_path` | The path the shell polls before it shows the app. Default `/`. |
+| `cli_name` | The word after `hutash` on the command line and in the app's tool names. Default: the id without a leading `hutash-`. One shared rule (`hutash_workflow/cli_name.py`, `daemon/pkg/cliname`): lowercase letters, digits and hyphens, 1 to 32 long, not a built-in command word, and not taken by another installed app. `package_check` reports a bad one as `manifest.cli-name`. |
+| `python_exception: "<reason>"` | A vertical that genuinely needs its own Python says why here (20 characters at least). Without it the contract test refuses any `api/` code in the package. |
+
 **`capabilities_needed` — a completely different mechanism, same file,
 unrelated to the Go parser above.** This is what a real application
 manifest actually uses to declare what it needs
@@ -1401,8 +1413,13 @@ An app with `application/data/styles/` also gets `POST /projects/{id}/transcript
 `transcripts/subtitles.ass` (the styled file, carrying the transcript in ASS comments) and
 `transcripts/subtitles.srt`. Body: `segments` (with word timings), optional `style_id` and `platform`.
 
-## Export as a workflow
+**The captions pack (a decision of run 5D).** Caption styles, platforms and the caption overlay are a documented
+widget pack of the shared kit (`style_picker`, `video_player` overlay, `export_controls` with a caption workflow,
+`captionStyles`, `ass_styles`, `ass_platforms`), listed as such in REGISTRY.md. They are subtitle-domain code
+living in the kit on purpose: any app that burns or saves captions uses them, and none of it is keyed to an app.
+Moving the pack into its own package is a later decision, not a rule the kit enforces.
 
+## Export as a workflow
 The caption export is a workflow run, not a route: `render-styled.yaml` (`get_dimensions` probes the
 frame so `platform: auto` lays out for the real video, `formatter` writes the ASS, `file_write`,
 `ffmpeg` `burn_subtitles_ass` with `preset: speed`) and `render-plain.yaml` (`file_write` of the SRT,
@@ -1471,12 +1488,26 @@ triggers:
     workflow: transcribe           # one of the package's own workflows
     accepts: [.wav, .mp3]          # file extensions (folder and file_menu)
     label: Transcribe new recordings
+    input: audio                   # the workflow input that receives the file (or the copied text)
+    output:                        # what the run makes, declared, never guessed (run 5D, P2)
+      use: subtitles               # one of the workflow's own outputs
+      type: srt                    # a catalogue output type: srt, vtt, txt, md, json, csv, html
+      name: "{stem}.{inputs.target_lang}{ext}"   # the file name; {stem} is the source's name,
+                                                 # {inputs.<id>} is that workflow input's default,
+                                                 # {ext} comes from `type`
 ```
+
+`input` and `output` are required for every trigger; `package_check` names the one that is missing
+(`input-unknown`, `output-unknown`, `name-input-unknown`, a bad `type` or a bad template). The shell
+keeps no per-app rule for naming a result: what is declared is what is made, and a name that is taken is
+numbered `(2)`, never overwritten.
 
 - `folder` and `file_menu` need a workflow with exactly one input of type `file`; a `hotkey` hands the workflow
   the text the user has copied, so it needs exactly one input of type `text` and no `file` input (run 4, E2). The user
-  records the key combination in Settings > Triggers; the answer appears in a notification with Copy and Open in app
-  and nothing is saved. `package_check` reports a missing workflow or the wrong inputs as errors.
+  records the key combination in Settings > Triggers; the answer appears in a small popup next to the mouse
+  that never takes focus: **Copy**, **Replace** (puts the result on the clipboard and sends Ctrl+V to the program
+  you were typing in; Windows first, elsewhere Replace is hidden and the popup says so) and **Open in <app>**.
+  Nothing is saved. Each hotkey trigger has "Copy the result automatically" in Settings > Triggers (on by default). `package_check` reports a missing workflow or the wrong inputs as errors.
 - A trigger never carries a path. The folder to watch is chosen by the user and is a folder grant like any other.
 - At most 3 triggers per app (run 4, T4); only a vertical app (one with `application/vertical.yaml`) may declare them (T1); `label` is at most 60 characters.
 - A trigger takes no options at click time: it runs with the app's own Automatic settings (T2). It is **ready** only
@@ -1490,6 +1521,15 @@ triggers:
   folder, `hutash-output` inside the folder by default), the first hard error stops the batch cleanly, and one
   JSON line is printed per file. It needs a folder the user approved for the package; only a person typing
   `--i-own-this-folder` on the command line can hand a folder over for one run, and that is logged.
+
+### Background behaviour (run 5D)
+
+A right-click or hotkey run never opens the Hutash window or the app's tab; only "Open in app" or "Open Hutash"
+does. While runs go, a small borderless pill at the bottom centre of the screen shows each run's label (and a
+percent only when the run reports one). When the Hutash window is not in front, a finished right-click run is
+announced by a Windows notification (the saved-file sentence, or the one failure sentence); when it is in front,
+the in-window notices speak. Closing the window sends Hutash to the tray (Open Hutash, recent runs, Pause
+triggers, Quit). A trigger never needs to know any of this: it only declares what to run and what it makes.
 
 ## Tasks (vertical.yaml)
 
