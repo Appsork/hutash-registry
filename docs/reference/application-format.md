@@ -1592,3 +1592,38 @@ by the kit, like the session token); an app that is already open gets a `hutash:
 parent frame, and says `hutash:open-hint-ready` once it is listening so a hint sent while it was loading is not
 lost. A hint carries no path, token or command, and a page that guards unsaved work still asks first. `prefill`
 is a question put in the app's Hanu box, ready to send; it is never sent for the user.
+
+## The `host:` block: what an app does when the OS hosts it (run 6A)
+
+An app with screens of its own (Studio is the first) declares, in `manifest.yaml`, which shared things it hands to the OS
+when the OS hosts it. The OS reads the block (`hutash_workflow.host_format`, one reader for `package_check`, the catalogue
+entry and the tests) and names no app. A feature that is not listed belongs to the app.
+
+```yaml
+host:
+  schema: 1
+  managed_signal: [url_param:managed, engine:/config/managed, env:HUTASH_MANAGED]   # the engine and the env are the truth; the URL parameter only paints early
+  os_api: http://127.0.0.1:8780
+  features:
+    - id: theme                  # a stable id the app's own code names (one function reads it: host.policy)
+      owner: os                  # os | app | engine
+      under_os: delegated        # hidden | readonly | shown | redirect | delegated | disabled
+      standalone: app            # app | frozen
+      reads: os:theme            # where the value comes from under the OS; must be something the OS serves
+      migration: none            # none | one_time | adapter
+      note: paints the theme the OS pushes
+```
+
+`reads` may be `os:theme`, `os:llm_model`, `os:default_model.<capability>`, `os:app:telemetry_enabled`, `os:/api/fit`,
+`os:/api/store/models`, `env:HUTASH_BASE_PATH`, `env:HUTASH_MANAGED` or `engine:/config/managed`; `package_check` refuses any
+other with one sentence. Rule for the app: under the OS it reads the OS value and writes nothing of its own for that
+feature; a value the person set before the OS owned it is shown once as "your previous choice" (adopt or ignore), never
+copied silently. The OS pushes its theme to every app frame as the message `hutash:theme`.
+
+## Model fit and the score scale (run 6A)
+
+"Can this model run here" has one implementation: `hutash_workflow.fit.fit(entry, hardware, budget)`, served as
+`GET /api/fit?ids=` and the `model_fit` operation. It answers `compatibility`, `performance`, `note`, `reason_code`,
+`needs` and `usable`; no budget is `unknown` (no data is not a verdict); the VRAM reserve comes only from the engine's
+Bhoomi (`vram_usable_mb`), and the 0.25 GB reserve applies only to a raw total. The score shown on a model card is on one
+scale, 0 to 10 with one decimal. An app never recomputes fit: it asks the service.
