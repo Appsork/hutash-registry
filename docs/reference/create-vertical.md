@@ -215,7 +215,7 @@ Settings > Default models, then Automatic (the first installed model for the cap
 the shared runner; your app keeps no copy of it. Chat keeps its own setting.
 
 **Hutash OS Settings, in order:** General, Hardware, Engine, Storage, Default models, Hanu, Keys and permissions,
-Triggers, Developer (while Developer Mode is on), About. Settings that every app would need (default models, keys,
+Quick actions, Developer (while Developer Mode is on), About. Settings that every app would need (default models, keys,
 permissions) live there and nowhere else; an app's own settings are small and live inside the app.
 
 **Model pickers are generated.** The Settings page gets one model picker per
@@ -297,8 +297,13 @@ no Python. See `application-format.md` for every field of the rule.
 
 The shell knows no app by name, so anything it must know about yours is declared:
 
-- **Triggers** declare their `input` (the workflow input that receives the file or text) and their `output`
-  (`use`, `type`, `name`). Nothing is guessed from input names or from what the result looks like.
+- **Quick actions** (`quick_actions:` in the manifest; the old key `triggers:` still works for one release and warns)
+  declare their `input` (the workflow input that receives the file or text) and their `output` (`use`, `type`, `name`;
+  `{preset}` is allowed in the name). Nothing is guessed from input names or from what the result looks like. Any app may
+  declare any number of them. Add `presettable` and `presets` to offer ready-made versions ("Translate subtitles ·
+  Tamil"), `offer_at_install: true` to be offered on the first-run screen, and `concurrency` (1 to 4) for batches. The
+  user sees one Hutash submenu in Explorer; selecting several files and clicking once runs them as one batch with one
+  summary. Shortcuts are checked by the shell's rules file; you do not code any of that.
 - **`dock: {label, order}`**, **`ui.frame_query`** and **`ui.ready_path`** in `manifest.yaml` are the only way an app
   gets a dock button, a frame query or a ready probe.
 - **`cli_name`** (optional) is your word on the command line; the default is the id without `hutash-`.

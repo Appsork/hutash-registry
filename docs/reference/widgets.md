@@ -1160,20 +1160,33 @@ the fact the user actually needs. The menu is portalled to `<body>` so a
 card's own overflow cannot clip it, and closes on outside click, Escape
 or scroll.
 
-### Shared controls: `Tabs`, `SelectField`, `ToggleSwitch`, `hv-btn`, `hv-model-card`
+### Shared controls: `Tabs`, `SelectField`, `ToggleSwitch`, `hv-btn`, the model card
 
 Not YAML widgets: the components the OS screens (Store, Settings, side panels) and apps both draw from, so no
 screen hand-draws a control (run 5B, U1). `Tabs` (`src/components/Tabs.tsx`): a real tablist, arrow keys,
 `label`, `tabs`, `selected`, `onSelect`. `SelectField` (`src/components/SelectField.tsx`): a labelled select
 that always shows its current value. `ToggleSwitch` (yes/no). Buttons are `hv-btn` with `--primary`,
-`--secondary`, `--ghost`, `--danger`. The card is `hv-model-card` (icon | body | status | action): a model and an
-app in the Store are the same card. `src/components/sharedControls.guard.test.ts` in the shell fails on a native
+`--secondary`, `--ghost`, `--danger`. The model card is Studio's Marketplace card (`marketplace-model-card`, see
+`ModelsView` below); an app in the Store keeps the `hv-*` card. `src/components/sharedControls.guard.test.ts` in the shell fails on a native
 `<select>` or a `<button>` with no class in the Store, Settings and side panels.
+
+### Glossary (run 6C)
+
+The words every screen uses come from one file, `src/lib/glossary.json`: **Store**, **Models**, **Quick actions**,
+**Hanu**, **Studio**. Retired words (`Marketplace`, `Resources` become Models; `Triggers` becomes Quick actions) are
+refused in screens, docs and answers by `test_glossary_words`; the class names `marketplace-*` are code, not copy.
 
 ### `ModelsView` (the shared models screen)
 
 Not a YAML widget: the ONE models screen, written once from Studio's Marketplace (`src/models/ModelsView.tsx`,
-card in `src/models/modelRow.tsx`, styles `hv-models*` / `hv-model-card*`). `models_page` is this view with scope
+card in `src/models/modelRow.tsx`, styles `styles/marketplace-card.css`). Since run 6C the card IS Studio's: the same
+`marketplace-*` class names and markup (icon | name, capability tag and fit dot or pill | description | action; below it
+the six facts Score, Hardware, Size, Status, Version, License), the same rules ported token for token with every px
+as rem. Studio cannot import the kit, so `marketplaceCardParity.test.ts` compares the kit card and stylesheet with
+Studio's source (it skips when the Studio checkout is absent). Score is 0 to 10 with one decimal; a missing fact shows
+a dash. A model that "runs slower" asks once (Continue) before it installs; remove is the small x beside "Installed".
+Prop `looks` gives each capability's icon path and colour (the OS capability data); without it the card draws the
+generic box. `models_page` is this view with scope
 `app`; Hutash OS's own Models page (its dock button) is this view with scope `all`; Studio's own page becomes scope `studio` in a later
 run. It holds no data: `groups`, `installs` and the four actions come in as props. Props: `scope`, `groups`,
 `capabilities` (order and subset), `labels`, `installs`, `removing`, `onInstall/onCancel/onDismiss/onRemove`,

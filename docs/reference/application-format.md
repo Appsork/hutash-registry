@@ -1476,16 +1476,19 @@ permissions:
   executable files of its own can reach whatever the process can, whatever the kit checks, which is why
   `package_check` reports `carries_own_code` and the consent screen says so.
 
-## Triggers
+## Quick actions (was "triggers", run 6C)
 
-A package may declare triggers that start one of its workflows without opening the app. Every trigger is
-**off** until the user turns it on in Settings; the package declares what it could do, the user decides.
+A package may declare quick actions that run one of its workflows or operations without opening the app. Every quick
+action is **off** until the user turns it on in Settings > Quick actions; the package declares what it could do, the user
+decides. The manifest key is `quick_actions:`; the old key `triggers:` is still read for one release and reports the
+warning `triggers.legacy-key` (rename it). Any installed app may declare quick actions, and as many as it needs (run 6C:
+the old "verticals only" and "at most 3" rules are gone; the Explorer menu only limits what is shown, see below).
 
 ```yaml
-triggers:
+quick_actions:
   - id: watch                      # lowercase letters, digits, hyphens
     kind: folder                   # folder | file_menu | hotkey
-    workflow: transcribe           # one of the package's own workflows
+    workflow: transcribe           # one of the package's own workflows ... or `operation: <id>` (exactly one of the two)
     accepts: [.wav, .mp3]          # file extensions (folder and file_menu)
     label: Transcribe new recordings
     input: audio                   # the workflow input that receives the file (or the copied text)
@@ -1494,7 +1497,15 @@ triggers:
       type: srt                    # a catalogue output type: srt, vtt, txt, md, json, csv, html
       name: "{stem}.{inputs.target_lang}{ext}"   # the file name; {stem} is the source's name,
                                                  # {inputs.<id>} is that workflow input's default,
+                                                 # {preset} is the chosen preset's id (run 6C),
                                                  # {ext} comes from `type`
+    presettable: [target_lang]     # optional: workflow inputs a preset may set
+    presets:                       # optional, at most 24: ready-made versions of the same action
+      - id: tamil
+        label: Tamil               # the menu says "<label> · Tamil"
+        values: {target_lang: ta}  # only for inputs listed in `presettable`
+    offer_at_install: true         # optional: offered on a first-run screen (file_menu only)
+    concurrency: 2                 # optional, 1..4, default 1: how many files of a batch run at once
 ```
 
 `input` and `output` are required for every trigger; `package_check` names the one that is missing
@@ -1504,21 +1515,44 @@ numbered `(2)`, never overwritten.
 
 - `folder` and `file_menu` need a workflow with exactly one input of type `file`; a `hotkey` hands the workflow
   the text the user has copied, so it needs exactly one input of type `text` and no `file` input (run 4, E2). The user
-  records the key combination in Settings > Triggers; the answer appears in a small popup next to the mouse
+  records the key combination in Settings > Quick actions; the answer appears in a small popup next to the mouse
   that never takes focus: **Copy**, **Replace** (puts the result on the clipboard and sends Ctrl+V to the program
   you were typing in; Windows first, elsewhere Replace is hidden and the popup says so) and **Open in <app>**.
   Nothing is saved. The shortcut works on the **selected text** (run 5E): Hutash remembers the clipboard, sends Ctrl+C to
   the program in front, and uses what arrived; if nothing new arrived it uses the clipboard as before. Afterwards the old
   clipboard comes back, unless "Copy the result automatically" is on (then the result replaces it). Windows first; other
-  systems keep clipboard-only. Each hotkey trigger has "Copy the result automatically" in Settings > Triggers (on by default). `package_check` reports a missing workflow or the wrong inputs as errors.
+  systems keep clipboard-only. Each hotkey trigger has "Copy the result automatically" in Settings > Quick actions (on by default). `package_check` reports a missing workflow or the wrong inputs as errors.
 - A trigger never carries a path. The folder to watch is chosen by the user and is a folder grant like any other.
-- At most 3 triggers per app (run 4, T4); only a vertical app (one with `application/vertical.yaml`) may declare them (T1); `label` is at most 60 characters.
+- `label` is at most 60 characters. There is no per-app limit and no "verticals only" rule (run 6C).
 - A trigger takes no options at click time: it runs with the app's own Automatic settings (T2). It is **ready** only
   when the app is installed, the user switched it on, and a model for the capability of its workflow's model step is
-  installed (T3). Otherwise Settings > Triggers shows "Needs a <capability> model" with an Install button and the switch
+  installed (T3). Otherwise Settings > Quick actions shows "Needs a <capability> model" with an Install button and the switch
   stays off; an Explorer entry whose model was removed is taken away.
-- When two installed apps offer a right-click trigger with the same label for a shared file type, the menu shows each
+- When two installed apps offer a right-click action with the same label for a shared file type, the menu shows each
   as `<label> (<App name>)` (T6).
+
+### Presets, the Explorer submenu, batches and shortcuts (run 6C)
+
+- **Presets.** A `presettable` action may list `presets`. The shipped presets are **off** until the user switches
+  them on; an action that has presets shows only the switched-on ones, so with none on it has no menu entry. The user
+  may also save their own presets (`custom_presets`, at most 24 per action, values checked against `presettable`) and
+  may ask to be shown a "choose a preset" window instead (the window itself is not built yet; it is listed in
+  RETEST-6C.md). State lives in the shared trigger state file, per `app/action`.
+- **One Hutash submenu.** Under the registry key of each file type (HKCU only) the OS writes one `Hutash` entry with the
+  sub-entries `<label>` or `<label> · <preset label>` and a last entry `Customize...`, which opens Settings > Quick
+  actions. A file type shows at most 5 entries (`MAX_MENU_PER_TYPE`); more are listed in Settings with a warning.
+  A click runs `<exe> --open-with <app> <action>[@<preset>] "<file>"`.
+- **Batches.** Selecting several files and clicking once starts one click per file; clicks of the same app, action and
+  preset that arrive within `WINDOW_SECONDS` (1.5 s from the first) share one run: the pill reads "1 of 3", it can be
+  cancelled (`POST /api/triggers/runs/{id}/cancel`) and one summary sentence ends it. `concurrency` is how many files run at once.
+- **Shortcuts.** The recorded key combination is checked by one rules file, `shortcut_rules.json`, read by Python and
+  TypeScript alike. A combination is **refused** (Ctrl+Alt+letter or digit, which is AltGr on many keyboards;
+  Shift+letter; Windows-reserved keys; the editing keys Ctrl+C, Ctrl+V and the like; Super combinations) or only
+  **avoided** with a warning (Alt+letter, Ctrl+letter). Two actions cannot share a combination; the refusal names the
+  holder. The suggested key is Ctrl+Shift+F9.
+- **First-run offer.** After an install, a screen offers the `file_menu` actions that declare `offer_at_install` and
+  were not shown before. Only the ticked ones (and their shipped presets) are switched on; everything shown is marked
+  as seen so it is never offered twice.
 - **Folder mode** runs the workflow once per matching file: `hutash-workflow run-folder PACKAGE WORKFLOW --folder PATH`
   or the `package_run_folder` operation. Files already done are skipped (a `.hutash-done.json` list in the output
   folder, `hutash-output` inside the folder by default), the first hard error stops the batch cleanly, and one
@@ -1541,7 +1575,7 @@ shell never shows the id. The system notification takes a `.png` or `.ico` named
 `logos` folder when one exists, and otherwise shows the Hutash icon with your name in the title.
 
 **Installed before this version (run 5E).** A trigger whose installed declaration fails today's package rules (for
-example it has no `input` or `output`) is **out of date**: Settings > Triggers and any run say "<App> was installed before
+example it has no `input` or `output`) is **out of date**: Settings > Quick actions and any run say "<App> was installed before
 this version of Hutash. Reinstall it to use this.", its switch stays off, and nothing is started. A Developer Mode install
 also shows the folder to load again in Settings > Developer. Reinstalling from a package that passes `package_check`
 clears it.
