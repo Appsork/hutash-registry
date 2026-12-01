@@ -1262,7 +1262,7 @@ The card reads these from `GET /models`:
 |---|---|
 | `compatibility` | the dot or the pill above |
 | `compatibility_note` | its tooltip — the REASON, e.g. "Needs 8GB, your GPU has 3.6GB usable" |
-| `hardware` | a pill: what the CATALOGUE says the model needs ("GPU (4GB+)") |
+| `hardware` | a pill: the plain fit sentence from `/api/fit` ("Fits your 4 GB GPU"), else what the CATALOGUE says ("GPU (4GB+)"); a dash only when neither exists |
 | `license` | a pill |
 | `size_mb` | GB/MB, absent when unknown |
 | `rating` | the score star, 0-10 |
