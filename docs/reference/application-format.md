@@ -1615,7 +1615,7 @@ host:
 ```
 
 `reads` may be `os:theme`, `os:llm_model`, `os:default_model.<capability>`, `os:app:telemetry_enabled`, `os:/api/fit`,
-`os:/api/store/models`, `env:HUTASH_BASE_PATH`, `env:HUTASH_MANAGED` or `engine:/config/managed`; `package_check` refuses any
+`os:/api/capabilities` (the capability words and each one's icon and colour), `os:/api/store/models`, `env:HUTASH_BASE_PATH`, `env:HUTASH_MANAGED` or `engine:/config/managed`; `package_check` refuses any
 other with one sentence. Rule for the app: under the OS it reads the OS value and writes nothing of its own for that
 feature; a value the person set before the OS owned it is shown once as "your previous choice" (adopt or ignore), never
 copied silently. The OS pushes its theme to every app frame as the message `hutash:theme`.
