@@ -1552,7 +1552,18 @@ numbered `(2)`, never overwritten.
   holder. The suggested key is Ctrl+Shift+F9.
 - **First-run offer.** After an install, a screen offers the `file_menu` actions that declare `offer_at_install` and
   were not shown before. Only the ticked ones (and their shipped presets) are switched on; everything shown is marked
-  as seen so it is never offered twice.
+  as seen so it is never offered twice. The screen is the shared overlay: per action the app's icon, its label, one
+  line ("Right-click a video or audio file, then Hutash, then <label>"), the file kinds in words (data, `fileKinds.json`)
+  and the shared switch; buttons "Not now" and "Add".
+- **A preset that cannot run is greyed (6C-FIX).** A preset value is compared with the options the INSTALLED models
+  declare for a control named like the input (the same lookup the runner's model rule uses). If no installed model
+  covers it, the preset shows `ready: false` with a reason ("Needs a Tamil model for ...") and a button to Models; it
+  cannot be switched on, and one already on leaves the right-click menu until a model covers it again. Where no
+  installed model declares options for the control, nothing is blocked (no data is not a verdict).
+- **Coming to the front.** "Customize..." and the tray's Open surface the window through one path (`foreground.rs`):
+  the short-lived process grants the running one the foreground before the hand-over, which then shows, un-minimises and focuses.
+- **The shortcut field always answers:** a refusal stays until the next key, recording shows "Press the keys... Esc
+  cancels.", saving shows "Saving..." then "Saved".
 - **Folder mode** runs the workflow once per matching file: `hutash-workflow run-folder PACKAGE WORKFLOW --folder PATH`
   or the `package_run_folder` operation. Files already done are skipped (a `.hutash-done.json` list in the output
   folder, `hutash-output` inside the folder by default), the first hard error stops the batch cleanly, and one
@@ -1661,3 +1672,10 @@ copied silently. The OS pushes its theme to every app frame as the message `huta
 `needs` and `usable`; no budget is `unknown` (no data is not a verdict); the VRAM reserve comes only from the engine's
 Bhoomi (`vram_usable_mb`), and the 0.25 GB reserve applies only to a raw total. The score shown on a model card is on one
 scale, 0 to 10 with one decimal. An app never recomputes fit: it asks the service.
+
+The answer also carries `sentence`, the plain Hardware line for a card ("Fits your 4 GB GPU", "Runs on the processor",
+"Runs on the processor, slower", "Needs 8 GB GPU", "Needs a newer processor"); it is empty when the verdict is `unknown`,
+so the card shows a dash. The rule is Studio's classifier moved to the OS, and a parity test runs it over a real
+catalogue capture (`tests/packages/data/live_capture_6cfix.json`) against Studio's own verdicts. The inputs matter as
+much as the formula: the catalogue index must publish each model's declared `gpu` need (`required | optional | none`),
+because `hardware_label` says "CPU" for both `optional` and `none` and the two are judged by different memory formulas.
