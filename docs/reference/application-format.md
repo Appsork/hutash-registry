@@ -1719,5 +1719,15 @@ changes: the window shows the same app the tab shows, started the same way.
   names. The answer is given once and recorded in the setting `first_app`. The shell then installs only that app
   through the Store's own install route (`POST /api/store/install/<id>`, the same call the Store button makes) and,
   when it is installed, opens it with `--app`. No stamp, an unknown word, a second start or a dev run installs nothing.
-- **Finding, not a rule.** Apps whose manifest says `system: true` (today Studio, Subs, Podcast) are still installed
-  on the first start whatever the stamp says; see `docs/decisions/studio-as-a-choice.md`.
+- **No app is installed without being asked for (run 7C, C1).** The `metadata.system` flag is gone: the shell no
+  longer reads it, nothing installs an app on the first start, there is no "Setting up Hutash" wait, and every app can
+  be removed. An older package that still carries `system: true` is read as an ordinary app. `metadata.featured: true`
+  asks the Store to list the app first (Studio does); the shell names no app.
+- **Dependencies fetched on first need (run 7C, C2).** A package too big for the installer is fetched from the registry
+  when it is installed (hash-checked, kept in `<base>/downloads/apps`). ffmpeg, the NVIDIA GPU libraries and the
+  assistant-integration program are listed as data in `catalogue/fetched_parts.json` (file, size, sha256, url) and
+  fetched into the base the first time they are needed; see `docs/decisions/slim-installer.md` for what is built and
+  what waits for hosted files.
+- **App window header (run 7C, U3).** In app window mode the only navigation row is the app's own header. The shell
+  adds a slim rail at the far right with one small Hutash menu (Hutash Home, More apps, Hutash settings); the app's own
+  Models and Settings stay in its header. The window title is `Hutash <short name>`, never the id.
