@@ -187,6 +187,7 @@
         }
       ],
       "hardware_label": "GPU (4GB+)",
+      "gpu": "required",
       "internal": false,
       "hf_repo": "ACE-Step/ACE-Step-v1-3.5B",
       "hf_revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
@@ -224,6 +225,7 @@
         }
       ],
       "hardware_label": "GPU (6GB+)",
+      "gpu": "required",
       "internal": false,
       "hf_repo": "ResembleAI/chatterbox",
       "hf_revision": "ef85ce7bef2f3f1a74d0d837d379d2fcb68203cd",
@@ -262,6 +264,7 @@
         }
       ],
       "hardware_label": "GPU (6GB+)",
+      "gpu": "required",
       "internal": false,
       "hf_repo": "nari-labs/Dia-1.6B-0626",
       "hf_revision": "ef2795fcc29c5abe6ffc91fd33808588b49bbc66",
@@ -304,6 +307,7 @@
         }
       ],
       "hardware_label": "CPU",
+      "gpu": "optional",
       "internal": false,
       "hf_repo": "Systran/faster-distil-whisper-large-v3",
       "hf_revision": "c3058b475261292e64a0412df1d2681c06260fab",
@@ -336,6 +340,7 @@
         }
       ],
       "hardware_label": "GPU (8GB+)",
+      "gpu": "required",
       "internal": false,
       "hf_repo": "black-forest-labs/FLUX.1-schnell",
       "hf_revision": "741f7c3ce8b383c54771c7003378a50191e9efe9",
@@ -379,6 +384,7 @@
         }
       ],
       "hardware_label": "CPU",
+      "gpu": "optional",
       "internal": false,
       "hf_repo": "unsloth/gemma-4-E4B-it-GGUF",
       "hf_revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
@@ -432,6 +438,7 @@
         }
       ],
       "hardware_label": "GPU (6GB+)",
+      "gpu": "required",
       "internal": false,
       "hf_repo": "ai4bharat/indic-parler-tts",
       "hf_revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
@@ -465,6 +472,7 @@
         }
       ],
       "hardware_label": "CPU",
+      "gpu": "none",
       "internal": false,
       "hf_repo": "hexgrad/Kokoro-82M",
       "hf_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
@@ -508,6 +516,7 @@
         }
       ],
       "hardware_label": "GPU (8GB+)",
+      "gpu": "required",
       "internal": false,
       "hf_repo": "google/madlad400-3b-mt",
       "hf_revision": "fa184c675da0b5c9e1c8694fccd4e12e2d422094",
@@ -583,6 +592,7 @@
         }
       ],
       "hardware_label": "CPU",
+      "gpu": "none",
       "internal": false,
       "hf_repo": "hutash/opus-mt-en-hi",
       "hf_revision": "06a3f4ed0b98b561b358be703f48f76b73028308",
@@ -617,6 +627,7 @@
         }
       ],
       "hardware_label": "CPU",
+      "gpu": "optional",
       "internal": false,
       "hf_repo": "parler-tts/parler-tts-mini-v1.1",
       "hf_revision": "fbb2dd281092c5b414ef29cf9d8895f386f1feef",
@@ -658,6 +669,7 @@
         }
       ],
       "hardware_label": "CPU",
+      "gpu": "optional",
       "internal": false,
       "hf_repo": "Qwen/Qwen3-1.7B-GGUF",
       "hf_revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
@@ -713,6 +725,7 @@
         }
       ],
       "hardware_label": "CPU",
+      "gpu": "optional",
       "internal": false,
       "hf_repo": "unsloth/Qwen3.5-4B-GGUF",
       "hf_revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
@@ -766,6 +779,7 @@
         }
       ],
       "hardware_label": "CPU",
+      "gpu": "optional",
       "internal": false,
       "hf_repo": "Comfy-Org/Real-ESRGAN_repackaged",
       "hf_revision": "5fd49b7b278836f48af63ecd314d0f98ab336105",
@@ -799,6 +813,7 @@
         }
       ],
       "hardware_label": "CPU",
+      "gpu": "optional",
       "internal": false,
       "hf_repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
       "hf_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
@@ -843,6 +858,7 @@
         }
       ],
       "hardware_label": "GPU (8GB+)",
+      "gpu": "required",
       "internal": false,
       "hf_repo": "kenpath/svara-tts-v1",
       "hf_revision": "db8a02fc1e4eab827ff6dda5bed3b56d4d2dd51e",
@@ -902,6 +918,7 @@
         }
       ],
       "hardware_label": "GPU (6GB+)",
+      "gpu": "required",
       "internal": false,
       "hf_repo": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
       "hf_revision": "0fad780a534b6463e45facd96134c9f345acfa5b",
@@ -944,6 +961,7 @@
         }
       ],
       "hardware_label": "CPU",
+      "gpu": "optional",
       "internal": false,
       "hf_repo": "Systran/faster-whisper-large-v3",
       "hf_revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
@@ -977,6 +995,7 @@
         }
       ],
       "hardware_label": "CPU",
+      "gpu": "none",
       "internal": true,
       "hf_repo": "Systran/faster-whisper-tiny",
       "hf_revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
@@ -1011,6 +1030,7 @@
         }
       ],
       "hardware_label": "GPU (12GB+)",
+      "gpu": "required",
       "internal": false,
       "hf_repo": "m-a-p/YuE2-3B",
       "hf_revision": "8f24312f187763b9854adeec87e437e2b03bbff1",
