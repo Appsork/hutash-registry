@@ -1695,3 +1695,29 @@ so the card shows a dash. The rule is Studio's classifier moved to the OS, and a
 catalogue capture (`tests/packages/data/live_capture_6cfix.json`) against Studio's own verdicts. The inputs matter as
 much as the formula: the catalogue index must publish each model's declared `gpu` need (`required | optional | none`),
 because `hardware_label` says "CPU" for both `optional` and `none` and the two are judged by different memory formulas.
+
+## App window mode, the installer stamp and `first_app` (run 7B)
+
+An installed app can be opened in a window of its own instead of a tab of the Hutash window. Nothing in the package
+changes: the window shows the same app the tab shows, started the same way.
+
+- **`hutash-os.exe --app <id>`** opens that app in its own window under a slim Hutash bar (the app's name, Models,
+  Settings, More apps). `<id>` is the app's package id (lower-case letters, digits and dashes; anything else is
+  refused). One window per app: asking again for an app that has a window brings that window forward. The shell stays
+  single-instance, so a second `--app` launch is handed to the running Hutash, which opens or focuses the window and
+  does not bring the main window forward. A first launch with `--app` keeps the main window hidden. An app window just
+  closes; only the main window hides to the tray.
+- **Identity.** Each app has its own Windows identity, `com.appsork.hutash.<id>`, so its window has a taskbar button of
+  its own. An installed build also writes a Start menu entry "Hutash <Name>" that runs `--app <id>` with that
+  identity; a dev build writes none. An app's own icon is `logos/<id>.ico` in the shell's resources; with none, the
+  entry wears Hutash's icon.
+- **One installer, a stamp.** The installer writes its own file name to `install-stamp.txt` beside the program. A
+  file named `Hutash-<Word>-Setup.exe` carries the word `<Word>` (case does not matter); a plain `Hutash-Setup.exe`
+  carries none. The word-to-app map is data, `catalogue/stamp_words.json` (`{"words": {"subs": "hutash-subs", ...}}`);
+  adding a product means adding a line there and a web page, not code.
+- **`first_app`.** On the first start the shell asks the OS backend (`POST /api/first-app/claim`) which app the stamp
+  names. The answer is given once and recorded in the setting `first_app`. The shell then installs only that app
+  through the Store's own install route (`POST /api/store/install/<id>`, the same call the Store button makes) and,
+  when it is installed, opens it with `--app`. No stamp, an unknown word, a second start or a dev run installs nothing.
+- **Finding, not a rule.** Apps whose manifest says `system: true` (today Studio, Subs, Podcast) are still installed
+  on the first start whatever the stamp says; see `docs/decisions/studio-as-a-choice.md`.
