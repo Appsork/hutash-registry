@@ -1729,5 +1729,9 @@ changes: the window shows the same app the tab shows, started the same way.
   fetched into the base the first time they are needed; see `docs/decisions/slim-installer.md` for what is built and
   what waits for hosted files.
 - **App window header (run 7C, U3).** In app window mode the only navigation row is the app's own header. The shell
-  adds a slim rail at the far right with one small Hutash menu (Hutash Home, More apps, Hutash settings); the app's own
+  adds a slim rail at the far right with one small Hutash menu (Hutash Home, More apps, Hutash settings, Hanu); the app's own
   Models and Settings stay in its header. The window title is `Hutash <short name>`, never the id.
+- **Menu and chat go to the one main window (run 7D, W2).** There is one window per app id; a second `--app <id>` focuses it.
+  Every Hutash menu item and the app's chat button ask the ONE main window (label `main`) to show Home, the Store, Settings
+  or Hanu (event `hutash:shell-nav`, command `show_in_main`); nothing Hutash-owned is ever drawn inside the app window.
+  An app window never reveals the main window on its own startup.
