@@ -1518,8 +1518,9 @@ numbered `(2)`, never overwritten.
   records the key combination in Settings > Quick actions; the answer appears in a small popup next to the mouse
   that never takes focus: **Copy**, **Replace** (puts the result on the clipboard and sends Ctrl+V to the program
   you were typing in; Windows first, elsewhere Replace is hidden and the popup says so) and **Open in <app>**.
-  Nothing is saved. The shortcut works on the **selected text** (run 5E): Hutash remembers the clipboard, sends Ctrl+C to
-  the program in front, and uses what arrived; if nothing new arrived it uses the clipboard as before. Afterwards the old
+  Nothing is saved. The shortcut works on the **selected text only** (run 5E, tightened in run 7A): Hutash remembers the clipboard,
+  sends Ctrl+C to the program in front, and uses what arrived. If nothing arrived it says "Select some text first" and
+  runs nothing; older text on the clipboard is never used in its place. Afterwards the old
   clipboard comes back, unless "Copy the result automatically" is on (then the result replaces it). Windows first; other
   systems keep clipboard-only. Each hotkey trigger has "Copy the result automatically" in Settings > Quick actions (on by default). `package_check` reports a missing workflow or the wrong inputs as errors.
 - A trigger never carries a path. The folder to watch is chosen by the user and is a folder grant like any other.
@@ -1590,6 +1591,21 @@ example it has no `input` or `output`) is **out of date**: Settings > Quick acti
 this version of Hutash. Reinstall it to use this.", its switch stays off, and nothing is started. A Developer Mode install
 also shows the folder to load again in Settings > Developer. Reinstalling from a package that passes `package_check`
 clears it.
+
+**Plain wording (run 7A).** A right-click action reads "Right-click <the kind of file>, then Hutash, then <label>" in
+Settings > Quick actions, the same sentence the first-run offer shows. Wording that said "copied" for a shortcut now says
+"selected". An action's `id` is never reworded (a user's switch and shortcut are keyed by it), only its `label`.
+
+**The old right-click entries (run 7A).** Before run 6C each action wrote its own flat entry ("Open with Hutash > <label>")
+for its file types. On the first start after this version Hutash removes those, once, and only the ones it wrote
+itself (the name starts with `Hutash.`, the text starts with "Open with Hutash > " and the command contains
+`--open-with`); the single "Hutash" submenu is untouched. The result is recorded so it is not repeated.
+
+**A newer copy in your folder (run 7A).** For a Developer Mode app Hutash remembers the folder it was loaded from and a
+fingerprint of its package files (yaml, yml, json and py files; build and dependency folders and line endings are
+ignored). When the folder differs, Settings > Quick actions and the app's card say "A newer copy is in your folder" with a
+**Reinstall** button (the same as loading the folder again). An app loaded before this existed says to load the folder
+once more in Settings > Developer; a folder that is gone says so.
 
 ## Tasks (vertical.yaml)
 
