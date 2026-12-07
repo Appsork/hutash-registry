@@ -42,7 +42,7 @@ Source of truth for the type names: `src/widgets/builtins.ts`.
 | `action_button` | Primary action (run / navigate) | no | workflow |
 | `export_controls` | Format picker, preview, save to the project | no | workflow |
 | `toolbar` | Row of actions and separators | no | navigation |
-| `sidebar` | Collapsing icon rail of destinations | no | navigation, autosave |
+| `sidebar` | The app's one left sidebar (declares its extra items) | no | navigation, autosave |
 | `tabbed_panel` | Several panels of widgets in one column | no | — |
 | `save_status` | Page-level save state | no | autosave |
 
@@ -986,9 +986,8 @@ nowhere to save.
 
 | Prop | Type | Default | Meaning |
 |---|---|---|---|
-| `items` | SidebarItem[] | `[]` | Destinations, in order |
-| `label` | string | `"Sections"` | Accessible name for the rail |
-| `expanded` | boolean | `false` | Start pinned open |
+| `items` | SidebarItem[] | `[]` | Extra items and icons for the app's sidebar |
+| `label` | string | `"Sections"` | Accessible name for the sidebar |
 
 Each item: `label`, `icon`, `action` (`navigate`, the default, or
 `save`), and `to` for a navigate. `icon` names one of the rail's drawn
@@ -1008,28 +1007,21 @@ glyph and a narrow one leave the labels lined up, and why the glyph is a
 pixel smaller than the space it sits in. One product should not draw the
 same idea two ways.
 
-COLLAPSED is the resting state. It expands on hover, and the toggle at
-its top pins it open; a rail's job is to give the content the width, and
-a label is only needed while you are deciding where to go. The label is
-the accessible name whether or not it is painted, so a collapsed rail is
-not a row of mysteries to a screen reader.
+**A vertical has ONE sidebar, drawn by the frame on every page** (`frameSidebar` in `widgets/shell.tsx`), the project
+list included, so nothing moves when a project opens. It is built from the app's pages: every page that is not hidden
+(the Hanu page is left out), then the extra items a `sidebar` widget declares (for example `action: save`), with
+Settings at the foot above the collapse chevron. A page's `sidebar` widget draws nothing there; it only declares extra
+items and icons, and the column it sat in is not made. An app that declares no `sidebar` widget still gets the sidebar.
 
-It navigates; it does not own state. Every `to` is a page id the
-navigation already resolves, so a mistyped one is the same broken link
-it would be anywhere else. `action: save` reaches the same autosave
-controller `save_status` reports on — the rail and the indicator can
-never disagree about whether a save happened — and disables itself when
-there is no project to save into.
+Drawn like Studio's: open with icon and name by default, collapsed to icons by the chevron, no change on hover.
+Collapsed is remembered with the app's settings (`sidebar_collapsed`). The current page is marked; inside a project the
+app's first page is. The label is the accessible name whether or not it is painted.
 
-**A page carrying a sidebar loses the top bar's page buttons**, keeping
-only the breadcrumb. The rail already names those destinations, and two
-controls answering one question an inch apart is not a convenience: it
-is two designs, and they drift. Derived from the page, so a vertical
-says where its rail goes once.
+Models and Settings open inside the frame, beside the sidebar, over a page that stays mounted. The header keeps only the
+app name, the open project and (stand-alone) the chat icon.
 
-Give the column `left_width: auto` on the page. A fixed width clips the
-labels when the rail expands instead of letting the content give up the
-width for as long as they are on screen.
+`action: save` reaches the same autosave controller `save_status` reports on, and is off when there is no project to
+save into.
 
 ### `tabbed_panel`
 
@@ -1200,7 +1192,7 @@ The marketplace, grouped by the capabilities the manifest declares. A capability
 card is Studio's marketplace card, deliberately: same anatomy (icon |
 body | status | action), same badge treatment, same compatibility call.
 
-**It opens in the WIDE overlay, and Settings opens in the standard one.**
+**It opens at the WIDE content width, and Settings at the standard one.**
 `withGeneratedPages` gives the Models page `overlay_size: lg` (50rem) and
 the Settings page the default `md` (35rem), so every vertical gets the
 same two widths without declaring anything. The difference is deliberate

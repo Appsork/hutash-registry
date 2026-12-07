@@ -169,8 +169,12 @@ Two rules that matter for a first vertical:
   layer to keep in sync.
 - **`models_page` and `settings_page` are generated for you** by
   `withGeneratedPages` unless you declare your own pages under those
-  ids — both as overlays, so opening Settings can never unmount whatever
-  the user was doing. You do not need to add them.
+  ids — both opening inside the app's frame, over the page underneath, so
+  opening Settings can never unmount whatever the user was doing. You do not
+  need to add them.
+- **The left sidebar is drawn for you** on every page, from your pages that
+  are not `hidden`, with Settings at the foot. Add a `sidebar` widget to any
+  page only to declare extra items (such as `action: save`) or icons.
 - **The Models page has a "Show all models" switch**, off by default, that
   also lists the capabilities your app does not declare. It changes what the
   user can SEE and install, not what your app uses: your app runs only the
