@@ -143,6 +143,19 @@ types.ts:103-138`):
 | `left_width`, `right_width`, `top_height`, `middle_height` | number \| string | no | Panel sizing for multi-panel layouts (`"auto"` is valid alongside a fixed unit like `"26rem"`) |
 | `widgets` | `WidgetDef[]` | no | The page's actual content |
 
+### The vertical frame
+
+Every vertical is drawn in one frame by the shared kit; a manifest does not choose it.
+
+- **Header:** the app's name and the open project. No page buttons.
+- **Left sidebar, on every page** (the project list too): every page that is not `hidden` (the chat page excepted), then
+  the items any `sidebar` widget adds (such as `action: save`), with Settings and the collapse chevron at the foot.
+  Open by default; collapsed is remembered with the app's settings.
+- **Models and Settings** (and other titled `overlay` pages) open inside the frame, beside the sidebar, over a page that
+  stays mounted. A `dialog: true` page is still a dialog over everything.
+- **Hosted by the OS** (`hutash_hosted=1`): the app draws no chat icon of its own; the shell's bar has it. Stand-alone,
+  the header keeps one chat icon. Ctrl+Shift+H works in both.
+
 **Layout types** (`PageLayoutType`, types.ts:93): `single` |
 `two-panel` | `three-panel` | `editor`. **This is a closed set distinct
 from two other, unrelated "layout" vocabularies in this codebase** —
@@ -465,9 +478,8 @@ recursive structure: `tabbed_panel` is itself a widget, and each of its
 schema is a flat page → widgets list; this is the only place a widget
 contains widgets.
 
-`left_width: auto` (a string, not a number) lets the sidebar rail
-expand/contract without a fixed column clipping its labels — confirmed
-distinct from `right_width: 26rem`, a fixed unit, on the same page.
+The `sidebar` widget here only declares the extra items and icons of the app's one sidebar (see "The vertical frame"
+below); it makes no column of its own.
 `confirm_leave` is per-page, not global — Settings and Models both
 still open as overlays over this same editor and do NOT trigger it,
 because an overlay never unmounts the page underneath it.
