@@ -1701,8 +1701,8 @@ because `hardware_label` says "CPU" for both `optional` and `none` and the two a
 An installed app can be opened in a window of its own instead of a tab of the Hutash window. Nothing in the package
 changes: the window shows the same app the tab shows, started the same way.
 
-- **`hutash-os.exe --app <id>`** opens that app in its own window under a slim Hutash bar (the app's name, Models,
-  Settings, More apps). `<id>` is the app's package id (lower-case letters, digits and dashes; anything else is
+- **`hutash-os.exe --app <id>`** opens that app in its own window. The window is the app (see "The app window"
+  below). `<id>` is the app's package id (lower-case letters, digits and dashes; anything else is
   refused). One window per app: asking again for an app that has a window brings that window forward. The shell stays
   single-instance, so a second `--app` launch is handed to the running Hutash, which opens or focuses the window and
   does not bring the main window forward. A first launch with `--app` keeps the main window hidden. An app window just
@@ -1728,10 +1728,22 @@ changes: the window shows the same app the tab shows, started the same way.
   assistant-integration program are listed as data in `catalogue/fetched_parts.json` (file, size, sha256, url) and
   fetched into the base the first time they are needed; see `docs/decisions/slim-installer.md` for what is built and
   what waits for hosted files.
-- **App window header (run 7C, U3).** In app window mode the only navigation row is the app's own header. The shell
-  adds a slim rail at the far right with one small Hutash menu (Hutash Home, More apps, Hutash settings, Hanu); the app's own
-  Models and Settings stay in its header. The window title is `Hutash <short name>`, never the id.
-- **Menu and chat go to the one main window (run 7D, W2).** There is one window per app id; a second `--app <id>` focuses it.
-  Every Hutash menu item and the app's chat button ask the ONE main window (label `main`) to show Home, the Store, Settings
-  or Hanu (event `hutash:shell-nav`, command `show_in_main`); nothing Hutash-owned is ever drawn inside the app window.
-  An app window never reveals the main window on its own startup.
+
+### The app window
+
+An app window is one window that is the app. The only navigation row is the app's own header, with its own Models and
+Settings; nothing of the OS (Home, the Store, OS Settings, other apps) is mixed into it, and there is no menu. The
+window title is `Hutash <short name>`, never the id.
+
+- **Two icon buttons**, in a slim rail at the right edge, each with a tooltip:
+  - **Open Hutash** goes back to OS mode: the ONE main window (label `main`) is brought forward, or made if there is
+    none, on Home (command `show_in_main`, event `hutash:shell-nav`; Home is the only request it accepts). The app
+    window stays open.
+  - **Hanu** opens and closes the Hanu panel.
+- **Hanu is docked inside the window**: the same panel the main window uses, beside the app, with the same width,
+  history, permission setting and close button. Its context line names the app ("Helping you in Hutash <short name>").
+  The app's own chat button (`hutash:open-hanu`, believed only from this app's frame) opens and closes the same panel;
+  nothing is forwarded to the main window. Escape closes it while the focus is outside the app's frame.
+- An app Hanu opens from here gets a window of its own (an open hint reaches only the app already in this window).
+- There is one window per app id; a second `--app <id>` focuses it. An app window never reveals or navigates the main
+  window by itself; only "Open Hutash" does.
