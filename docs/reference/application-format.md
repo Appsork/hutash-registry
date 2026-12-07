@@ -1106,7 +1106,7 @@ The shell reads these from `manifest.yaml`; it keeps no list of apps. All are op
 | Field | Meaning |
 |---|---|
 | `dock: {label, order}` | Pins the app to the dock under that label, in that order. Studio is pinned this way; nothing else about it is special. |
-| `ui.frame_query` | A query string added to the app's frame address (Studio declares `managed=1`). Default: none. |
+| `ui.frame_query` | A query string added to the app's frame address (Studio declares `managed=1`), beside the shell's own `hutash_hosted=1`. Default: none. |
 | `ui.ready_path` | The path the shell polls before it shows the app. Default `/`. |
 | `cli_name` | The word after `hutash` on the command line and in the app's tool names. Default: the id without a leading `hutash-`. One shared rule (`hutash_workflow/cli_name.py`, `daemon/pkg/cliname`): lowercase letters, digits and hyphens, 1 to 32 long, not a built-in command word, and not taken by another installed app. `package_check` reports a bad one as `manifest.cli-name`. |
 | `python_exception: "<reason>"` | A vertical that genuinely needs its own Python says why here (20 characters at least). Without it the contract test refuses any `api/` code in the package. |
@@ -1731,19 +1731,29 @@ changes: the window shows the same app the tab shows, started the same way.
 
 ### The app window
 
-An app window is one window that is the app. The only navigation row is the app's own header, with its own Models and
-Settings; nothing of the OS (Home, the Store, OS Settings, other apps) is mixed into it, and there is no menu. The
-window title is `Hutash <short name>`, never the id.
+An app window is one window that holds one app, over the same bottom bar the main window uses. The app's own header
+carries its pages (with its own Models and Settings); nothing else of the OS (Home, the Store, other apps) is mixed in,
+and there is no menu and no side strip. The window title is `Hutash <short name>`, never the id.
 
-- **Two icon buttons**, in a slim rail at the right edge, each with a tooltip:
-  - **Open Hutash** goes back to OS mode: the ONE main window (label `main`) is brought forward, or made if there is
-    none, on Home (command `show_in_main`, event `hutash:shell-nav`; Home is the only request it accepts). The app
-    window stays open.
-  - **Hanu** opens and closes the Hanu panel.
-- **Hanu is docked inside the window**: the same panel the main window uses, beside the app, with the same width,
-  history, permission setting and close button. Its context line names the app ("Helping you in Hutash <short name>").
-  The app's own chat button (`hutash:open-hanu`, believed only from this app's frame) opens and closes the same panel;
-  nothing is forwarded to the main window. Escape closes it while the focus is outside the app's frame.
-- An app Hanu opens from here gets a window of its own (an open hint reaches only the app already in this window).
+- **The bar, in app mode**, one component with the main window's dock:
+  - left: **Open Hutash**, which brings forward the ONE main window (label `main`), or makes it if there is none, on
+    Home. The app window stays open.
+  - right: **Hanu**, **Activity** and **Settings** (tooltip "Hutash settings"), drawn exactly as in the main window.
+- **Settings** opens Hutash's settings in the main window. It and Open Hutash are the only things an app window asks of
+  the main window (command `show_in_main`, event `hutash:shell-nav`; requests `home`, `settings`, `about`, the last
+  being where Activity's update message leads).
+- **Hanu and Activity dock inside the window**, beside the app, one at a time. The Hanu panel is the same as the main
+  window's, and its context line names the app ("Helping you in Hutash <short name>"). Activity shows the same tasks,
+  count and finished runs as the main window. Ctrl+Shift+H toggles Hanu; Escape closes the open panel while the focus is
+  outside the app's frame.
+- An app opened from a panel here gets a window of its own (an open hint reaches only the app already in this window).
 - There is one window per app id; a second `--app <id>` focuses it. An app window never reveals or navigates the main
-  window by itself; only "Open Hutash" does.
+  window by itself.
+
+### Hosted by the shell
+
+The shell adds `hutash_hosted=1` to the address of every app frame it opens, in the main window and in an app window.
+It means: the shell's bar has the system controls, so the app draws none of its own. The shared kit then leaves out the
+chat icon in the app's header; Ctrl+Shift+H inside the app and `hutash:open-hanu` still reach the shell's Hanu. Without
+the flag (the app run on its own, or an older Hutash) the app keeps its icon. Nothing has to be declared in the package.
+

@@ -421,9 +421,11 @@ contributes two things, never UI:
   `{page, project, unsaved}` (short strings and a flag; no file paths, nothing the user typed). The panel shows
   it in its chip and sends it with each question as data, never as an instruction.
 
-Embedded in the shell (a tab, or the app's own window), the app's Hanu page, header toggle and Ctrl+Shift+H post
+Embedded in the shell (a tab, or the app's own window), the app's Hanu page and Ctrl+Shift+H post
 `hutash:open-hanu` to the window that hosts the app, which shows the one panel beside it; the app opens no chat of its
-own. Outside the shell (served on its own in a browser) the kit still shows its docked panel. The
+own. A shell that says it hosts the app (`hutash_hosted=1`, see the application format) has the Hanu button in its own
+bar, so the kit draws no chat icon in the app's header; without that word the header icon stays. Outside the shell
+(served on its own in a browser) the kit still shows its docked panel. The
 panel keeps one conversation per context (Home, an app, an app's open project), the last 10 each, with New chat
 and an Earlier chats list. Without a language model it still answers "what can you do / which features" from the
 apps' tasks and says in one sentence where to install a model for anything else. Three modes (ask every time,
