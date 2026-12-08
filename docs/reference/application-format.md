@@ -149,8 +149,8 @@ Every vertical is drawn in one frame by the shared kit; a manifest does not choo
 
 - **Header:** the app's name and the open project. No page buttons.
 - **Left sidebar, on every page** (the project list too): every page that is not `hidden` (the chat page excepted), then
-  the items any `sidebar` widget adds (such as `action: save`), with Settings and the collapse chevron at the foot.
-  Open by default; collapsed is remembered with the app's settings.
+  the items any `sidebar` widget adds, with Settings and the collapse chevron at the foot. Above Settings it says
+  `Saved`, `Saving…` or `Not saved`: the app saves by itself, so an `action: save` item is not drawn. Open by default; collapsed is remembered with the app's settings.
 - **Models and Settings** (and other titled `overlay` pages) open inside the frame, beside the sidebar, over a page that
   stays mounted. A `dialog: true` page is still a dialog over everything.
 - **Hosted by the OS** (`hutash_hosted=1`): the app draws no chat icon of its own; the shell's bar has it. Stand-alone,
@@ -424,7 +424,6 @@ naming explicitly:
             - {label: Models, icon: marketplace, action: navigate, to: models}
             - {label: Hanu, icon: chat, action: navigate, to: hanu}
             - {label: Settings, icon: gear, action: navigate, to: settings}
-            - {label: Save, icon: disk, action: save}
       - type: video_player
         position: center
         props: {show_subtitles: true}
@@ -559,7 +558,9 @@ settings:
     description: Leave empty to save in the project folder
 ```
 `workflows:` is a lookup table `pages` widgets reference by `id` (see
-the `new_project` page's `routes:`, above). `settings:` shows all four
+the `new_project` page's `routes:`, above). A set `output_dir` is where
+finished exports are written (never over an existing file); a folder that
+does not exist or cannot be written is refused. `settings:` shows all four
 real field types this session confirmed: three `model_selector`
 entries (each tied to a capability, per §2 above), a plain `dropdown`,
 and a `folder_picker` — confirming `model_selector` is one of several
