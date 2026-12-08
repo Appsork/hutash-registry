@@ -1720,6 +1720,12 @@ is what they came for. Reordered, not filtered — the SRT is still one
 click away — and it follows the promotion only ONCE, so someone who
 deliberately switched back does not have the choice taken away again.
 
+**Output Folder.** A finished file (text, a run's own file, a rendered video) is sent with `export: true`; when the
+app's `output_dir` setting names a folder it is written there under its own name, never over an existing file
+(`talk (2).srt`), and "Open" works for it. Empty keeps it in the project. A `folder_picker` setting is a typed path
+(a framed app has no folder chooser), saved when the box is left; a folder that does not exist or cannot be written is
+refused with one sentence.
+
 ---
 
 ## Remembering an input
