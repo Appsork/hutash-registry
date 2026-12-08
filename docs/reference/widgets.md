@@ -1197,6 +1197,11 @@ run. It holds no data: `groups`, `installs` and the four actions come in as prop
 shows its value, scope all), `groupExtra` (the app's "Used by this app" chooser), `loadUninstallWarning`,
 `emptyHint`. A screen that lists models uses it; it does not draw its own model card.
 
+**Update.** An installed card whose engine verdict is `update_available` shows `Update available: vX` and Update
+(`onUpdate`; a screen that passes none draws neither). While it runs the card is the install card saying Updating,
+with the same bar, Cancel, failure and Retry. An app sends `hutash:model-update` to the shell
+(`POST /packages/{id}/update`); cancelling an update keeps the model chosen in Settings.
+
 ### `models_page`
 
 The marketplace, grouped by the capabilities the manifest declares. A capability the app locks in `vertical.yaml` (`models: {cap: {lock: [...]}}`) lists only its locked models, and the setup gate names a locked model the catalogue does not list. Its
