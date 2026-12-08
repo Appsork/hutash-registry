@@ -846,8 +846,9 @@ an uppercased, outlined field is worse than typing into a plain one.
 `style_preview: false` opts a list out.
 
 **Auto-save is the widget's own behaviour.** Edits debounce for 2s, then
-write to the open project, and the widget shows Saving… / Saved / Not
-saved beside its own content. It does nothing at all when there is no
+write to the open project. Outside the app frame the widget shows
+Saving… / Saved / Not saved beside its own content; inside it the
+sidebar says so. It does nothing at all when there is no
 project — staying quiet beats inventing a destination.
 
 **Every edit reaches the project.** The PAGE keeps the transcript (`TranscriptKeeper`), so a timing dragged on the
@@ -1016,7 +1017,7 @@ same idea two ways.
 
 **A vertical has ONE sidebar, drawn by the frame on every page** (`frameSidebar` in `widgets/shell.tsx`), the project
 list included, so nothing moves when a project opens. It is built from the app's pages: every page that is not hidden
-(the Hanu page is left out), then the extra items a `sidebar` widget declares (for example `action: save`), with
+(the Hanu page is left out), then the extra items a `sidebar` widget declares (`action: save` is not drawn), with
 Settings at the foot above the collapse chevron. A page's `sidebar` widget draws nothing there; it only declares extra
 items and icons, and the column it sat in is not made. An app that declares no `sidebar` widget still gets the sidebar.
 
@@ -1027,8 +1028,11 @@ app's first page is. The label is the accessible name whether or not it is paint
 Models and Settings open inside the frame, beside the sidebar, over a page that stays mounted. The header keeps only the
 app name, the open project and (stand-alone) the chat icon.
 
-`action: save` reaches the same autosave controller `save_status` reports on, and is off when there is no project to
-save into.
+**There is no Save button in the app's sidebar.** Above Settings it says `Saved`, `Saving…` or `Not saved` (with
+Retry) on every page; folded, the words are the tooltip. It counts the page's autosave, text still in an open box, a
+remembered choice not written yet, and any write that failed (`contexts/saveState`): something new that holds
+unwritten work reports there. Inside the app frame a widget keeps no save note of its own. A `sidebar` widget used
+outside that frame still draws `action: save`, off when there is no project.
 
 ### `tabbed_panel`
 
