@@ -734,6 +734,12 @@ the plain single-shot path.
 | `burn_subtitles_ass` | `subtitles` (**required**, path to a `.ass` file), `height` (optional, scales before burn-in) | `{path, format: "mp4"}` — uses the `ass` libass filter (never `subtitles`, which also accepts a style-flattening `force_style`); H.264 encoder auto-probed per host |
 | `replace_audio` | `audio` (**required**, path), `audio_codec` (default `aac`), `format` (default `mp4`), `shortest` (bool, default off) | `{path, format}` — `-c:v copy` (frames untouched), explicit stream mapping (`-map 0:v:0 -map 1:a:0`), and deliberately does NOT truncate to the shorter stream unless `shortest: true` |
 
+`extract_audio` also takes `no_sound_message` (beside `action`, not in `params`): the sentence for a file with no
+sound track, in the app's own words. Default: "This file has no sound, so there is nothing to work with."
+A failed ffmpeg step reports that kind of plain sentence on its first line and the program's own output after it;
+screens show the first line and keep the rest under "Show details". A `stt` answer with no words at all ends the run
+with "No speech was found in this file." (`empty_result` in the capability catalogue).
+
 #### `type: formatter` (`steps/formatter_step.py`)
 
 | Config key | Required? | Meaning |
