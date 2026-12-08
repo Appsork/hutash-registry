@@ -1593,17 +1593,16 @@ numbered `(2)`, never overwritten.
 ### Background behaviour (run 5D)
 
 A right-click or hotkey run never opens the Hutash window or the app's tab; only "Open in app" or "Open Hutash"
-does. While runs go, a small borderless pill at the bottom centre of the screen shows each run's label (and a
-percent only when the run reports one). When the Hutash window is not in front, a finished right-click run is
-announced by a Windows notification (the saved-file sentence, or the one failure sentence); when it is in front,
-the in-window notices speak. Closing the window sends Hutash to the tray (Open Hutash, recent runs, Pause
-triggers, Quit). A trigger never needs to know any of this: it only declares what to run and what it makes.
+does. Every quick action of every app is told by one thing: a small borderless pill at the bottom centre of the
+screen, whether or not any Hutash window is open. It shows the run going (and a percent only when the run reports
+one), then "Done. ..." or one sentence saying why not, for a few seconds. A click that could not start is told the
+same way. The pill takes no clicks: Cancel, Open result, Copy and Open in app are in the Activity panel, and a
+shortcut's answer also opens at the mouse. Closing the window sends Hutash to the tray (Open Hutash, recent runs,
+Pause triggers, Quit). A trigger never needs to know any of this: it only declares what to run and what it makes.
 
-**One overlay frame (run 5E).** The pill, the hotkey popup, the in-window notices and the Windows notification all
-speak as `<App display name> · <what it is doing>` (for example "Translate · Translating subtitles...") with the
-Hutash mark and the app's logo beside it, drawn by one shared frame. Your app supplies only its `name` and its logo; the
-shell never shows the id. The system notification takes a `.png` or `.ico` named after the app id from the shell's
-`logos` folder when one exists, and otherwise shows the Hutash icon with your name in the title.
+**One overlay frame (run 5E).** The pill and the shortcut pop-up speak as `<App display name> · <what it is doing>`
+(for example "Translate · Translating subtitles...") with the Hutash mark and the app's logo beside it, drawn by one
+shared frame. Your app supplies only its `name` and its logo; the shell never shows the id.
 
 **Installed before this version (run 5E).** A trigger whose installed declaration fails today's package rules (for
 example it has no `input` or `output`) is **out of date**: Settings > Quick actions and any run say "<App> was installed before
