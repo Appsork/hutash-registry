@@ -1498,7 +1498,7 @@ permissions:
 ## Quick actions (was "triggers", run 6C)
 
 A package may declare quick actions that run one of its workflows or operations without opening the app. Every quick
-action is **off** until the user turns it on in Settings > Quick actions; the package declares what it could do, the user
+action is **off** until the user turns it on on the Quick actions page; the package declares what it could do, the user
 decides. The manifest key is `quick_actions:`; the old key `triggers:` is still read for one release and reports the
 warning `triggers.legacy-key` (rename it). Any installed app may declare quick actions, and as many as it needs (run 6C:
 the old "verticals only" and "at most 3" rules are gone; the Explorer menu only limits what is shown, see below).
@@ -1534,19 +1534,19 @@ numbered `(2)`, never overwritten.
 
 - `folder` and `file_menu` need a workflow with exactly one input of type `file`; a `hotkey` hands the workflow
   the text the user has copied, so it needs exactly one input of type `text` and no `file` input (run 4, E2). The user
-  records the key combination in Settings > Quick actions; the answer appears in a small popup next to the mouse
+  records the key combination on the Quick actions page; the answer appears in a small popup next to the mouse
   that never takes focus: **Copy**, **Replace** (puts the result on the clipboard and sends Ctrl+V to the program
   you were typing in; Windows first, elsewhere Replace is hidden and the popup says so) and **Open in <app>**.
   Nothing is saved. The shortcut works on the **selected text only** (run 5E, tightened in run 7A): Hutash remembers the clipboard,
   sends Ctrl+C to the program in front, and uses what arrived. If nothing arrived it says "Select some text first" and
   runs nothing; older text on the clipboard is never used in its place. Afterwards the old
   clipboard comes back, unless "Copy the result automatically" is on (then the result replaces it). Windows first; other
-  systems keep clipboard-only. Each hotkey trigger has "Copy the result automatically" in Settings > Quick actions (on by default). `package_check` reports a missing workflow or the wrong inputs as errors.
+  systems keep clipboard-only. Each hotkey trigger has "Copy the result automatically" in its details on the Quick actions page (on by default). `package_check` reports a missing workflow or the wrong inputs as errors.
 - A trigger never carries a path. The folder to watch is chosen by the user and is a folder grant like any other.
 - `label` is at most 60 characters. There is no per-app limit and no "verticals only" rule (run 6C).
 - A trigger takes no options at click time: it runs with the app's own Automatic settings (T2). It is **ready** only
   when the app is installed, the user switched it on, and a model for the capability of its workflow's model step is
-  installed (T3). Otherwise Settings > Quick actions shows "Needs a <capability> model" with an Install button and the switch
+  installed (T3). Otherwise the Quick actions page shows "Needs a <capability> model" with an Install button and the switch
   stays off; an Explorer entry whose model was removed is taken away.
 - When two installed apps offer a right-click action with the same label for a shared file type, the menu shows each
   as `<label> (<App name>)` (T6).
@@ -1555,12 +1555,17 @@ numbered `(2)`, never overwritten.
 
 - **Presets.** A `presettable` action may list `presets`. The shipped presets are **off** until the user switches
   them on; an action that has presets shows only the switched-on ones, so with none on it has no menu entry. The user
-  may also save their own presets (`custom_presets`, at most 24 per action, values checked against `presettable`) and
-  may ask to be shown a "choose a preset" window instead (the window itself is not built yet; it is listed in
-  RETEST-6C.md). State lives in the shared trigger state file, per `app/action`.
+  may also save their own presets (`custom_presets`, at most 24 per action, values checked against `presettable`).
+  State lives in the shared trigger state file, per `app/action`.
+- **One list instead of a switch each.** When an action has exactly one presettable input and the installed models say
+  which values they offer for it (a language, a voice), the Quick actions page shows one dropdown: the workflow's
+  default, one value, or **Ask each time**, which puts up to five favourites in the right-click menu so the person picks
+  at the click. A package declares nothing extra for this. The field is named "Language" when the capability is named
+  by language, else it uses the input's `label`.
 - **One Hutash submenu.** Under the registry key of each file type (HKCU only) the OS writes one `Hutash` entry with the
-  sub-entries `<label>` or `<label> · <preset label>` and a last entry `Customize...`, which opens Settings > Quick
-  actions. A file type shows at most 5 entries (`MAX_MENU_PER_TYPE`); more are listed in Settings with a warning.
+  sub-entries `<label>` or `<label> · <preset label>` and a last entry `Customize...`, which opens the Quick actions
+  page. Above 5 entries for one file type (`MAX_MENU_PER_TYPE`) the page warns; it never refuses. Settings > Quick
+  actions holds the three switches that cover every action: the right-click menu, keyboard shortcuts, the progress pill.
   A click runs `<exe> --open-with <app> <action>[@<preset>] "<file>"`.
 - **Batches.** Selecting several files and clicking once starts one click per file; clicks of the same app, action and
   preset that arrive within `WINDOW_SECONDS` (1.5 s from the first) share one run: the pill reads "1 of 3", it can be
@@ -1605,13 +1610,13 @@ Pause triggers, Quit). A trigger never needs to know any of this: it only declar
 shared frame. Your app supplies only its `name` and its logo; the shell never shows the id.
 
 **Installed before this version (run 5E).** A trigger whose installed declaration fails today's package rules (for
-example it has no `input` or `output`) is **out of date**: Settings > Quick actions and any run say "<App> was installed before
+example it has no `input` or `output`) is **out of date**: the Quick actions page and any run say "<App> was installed before
 this version of Hutash. Reinstall it to use this.", its switch stays off, and nothing is started. A Developer Mode install
 also shows the folder to load again in Settings > Developer. Reinstalling from a package that passes `package_check`
 clears it.
 
-**Plain wording (run 7A).** A right-click action reads "Right-click <the kind of file>, then Hutash, then <label>" in
-Settings > Quick actions, the same sentence the first-run offer shows. Wording that said "copied" for a shortcut now says
+**Plain wording (run 7A).** A right-click action reads "Right-click <the kind of file>, then Hutash, then <label>" on the
+Quick actions page, the same sentence the first-run offer shows. Wording that said "copied" for a shortcut now says
 "selected". An action's `id` is never reworded (a user's switch and shortcut are keyed by it), only its `label`.
 
 **The old right-click entries (run 7A).** Before run 6C each action wrote its own flat entry ("Open with Hutash > <label>")
@@ -1621,7 +1626,7 @@ itself (the name starts with `Hutash.`, the text starts with "Open with Hutash >
 
 **A newer copy in your folder (run 7A).** For a Developer Mode app Hutash remembers the folder it was loaded from and a
 fingerprint of its package files (yaml, yml, json and py files; build and dependency folders and line endings are
-ignored). When the folder differs, Settings > Quick actions and the app's card say "A newer copy is in your folder" with a
+ignored). When the folder differs, Settings > Developer and the app's card say "A newer copy is in your folder" with a
 **Reinstall** button (the same as loading the folder again). An app loaded before this existed says to load the folder
 once more in Settings > Developer; a folder that is gone says so.
 
