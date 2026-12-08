@@ -1168,7 +1168,7 @@ or scroll.
 Not YAML widgets: the components the OS screens (Store, Settings, side panels) and apps both draw from, so no
 screen hand-draws a control (run 5B, U1). `Tabs` (`src/components/Tabs.tsx`): a real tablist, arrow keys,
 `label`, `tabs`, `selected`, `onSelect`. `SelectField` (`src/components/SelectField.tsx`): a labelled select
-that always shows its current value. `ToggleSwitch` (yes/no). Buttons are `hv-btn` with `--primary`,
+that always shows its current value; an option with `disabled: true` is listed but cannot be picked. `ToggleSwitch` (yes/no). Buttons are `hv-btn` with `--primary`,
 `--secondary`, `--ghost`, `--danger`. The model card is Studio's Marketplace card (`marketplace-model-card`, see
 `ModelsView` below); an app in the Store keeps the `hv-*` card. `src/components/sharedControls.guard.test.ts` in the shell fails on a native
 `<select>` or a `<button>` with no class in the Store, Settings and side panels.
