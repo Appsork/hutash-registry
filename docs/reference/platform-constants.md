@@ -111,3 +111,5 @@ Other platform constants the audit lists and the scan cannot see by name (AUDIT-
 | `packages/hutash_vertical_ui/src/contexts/flush.ts` | `KEEPALIVE_LIMIT_BYTES` | A size limit: the largest write sent in a request that outlives the page (browsers allow 64 KiB); above it a stand-alone app's close makes the browser ask first (run 8C, F1). |
 | `src-tauri/src/quit.rs` | `PAGES_SAVE_GRACE` | A timing window: how long Quit waits, after telling the pages, before it stops the apps they save into (1 s; run 8C, F1). |
 | `packages/hutash_workflow/server/services/export_folder.py` | `MAX_TEXT_BYTES` | The project writer's own size limit, used again for a text export into the chosen Output Folder so both refuse the same size (run 8C, F3). |
+| `api/services/trigger_state.py` | `MAX_FAVOURITES` | "Ask each time" puts the favourites in the right-click menu, so the list is held to five to stay readable. |
+| `src/components/QuickActions/choice.ts` | `MAX_FAVOURITES` | The same five, so the page stops offering to add before the backend would refuse. |
