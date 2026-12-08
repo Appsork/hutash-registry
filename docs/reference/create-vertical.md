@@ -215,10 +215,10 @@ declares, and only the models a `models:` lock allows), and `studio` is Studio's
 
 **Which model a run uses.** In this order: the model your `models:` lock allows, then the model the user picked inside
 your app (the generated `<capability>_model` setting) if they changed it, then the default the user chose in Hutash OS
-Settings > Default models, then Automatic (the first installed model for the capability). The OS default is read by
+Models > Defaults, then Automatic (the first installed model for the capability). The OS default is read by
 the shared runner; your app keeps no copy of it. Chat keeps its own setting.
 
-**Hutash OS Settings, in order:** General, Hardware, Engine, Storage, Default models, Hanu, Keys and permissions,
+**Hutash OS Settings, in order:** General, Hardware, Engine, Storage, Hanu, Keys and permissions,
 Quick actions, Developer (while Developer Mode is on), About. Settings that every app would need (default models, keys,
 permissions) live there and nowhere else; an app's own settings are small and live inside the app.
 
