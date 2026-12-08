@@ -850,6 +850,13 @@ write to the open project, and the widget shows Saving… / Saved / Not
 saved beside its own content. It does nothing at all when there is no
 project — staying quiet beats inventing a destination.
 
+**Every edit reaches the project.** The PAGE keeps the transcript (`TranscriptKeeper`), so a timing dragged on the
+waveform is saved while the list is not on screen. Text still in an open box is taken after 0.5s of rest, and at once
+when the window loses focus, is hidden or closes, or when the shell asks before closing (Escape still puts the row
+back). A remembered choice (`persist: true`) is written at once when the project is left. All of these go through
+`contexts/flush`; a new place that holds unwritten work registers there. `everyEditSaves.test.tsx` lists the edit
+actions.
+
 The "Saved" confirmation is a FLASH, and it is owned by `useSavedFlash`
 in `contexts/autosave.tsx` — never by a local `useState(false)` in the
 widget. The obvious boolean has a hole that the two constants make
