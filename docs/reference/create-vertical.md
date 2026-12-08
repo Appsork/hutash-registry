@@ -219,8 +219,9 @@ Models > Defaults, then Automatic (the first installed model for the capability)
 the shared runner; your app keeps no copy of it. Chat keeps its own setting.
 
 **Hutash OS Settings, in order:** General, Hardware, Engine, Storage, Hanu, Keys and permissions,
-Quick actions, Developer (while Developer Mode is on), About. Settings that every app would need (default models, keys,
-permissions) live there and nowhere else; an app's own settings are small and live inside the app.
+Quick actions, Developer (while Developer Mode is on), About. Settings that every app would need (keys, permissions)
+live there and nowhere else, and default models on Models > Defaults; an app's own settings are small and live inside
+the app.
 
 **Model pickers are generated.** The Settings page gets one model picker per
 capability in `capabilities_needed`, keyed `<capability>_model` (`stt_model`,
