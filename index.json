@@ -974,6 +974,41 @@
       "min_os_version": "1.0.0"
     },
     {
+      "id": "whisper-small",
+      "type": "pipeline",
+      "category": "audio",
+      "hutash": "pipelines/whisper-small.hutashm",
+      "sha256": "e8dfa13de18d7de20226292539fd5a59c19db7d17b9734b84a77a466badb5d95",
+      "name": "Whisper Small",
+      "description": "Middle-sized multilingual transcription, more accurate than Tiny and light enough for a 4 GB graphics card or a plain CPU.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "min_vram_gb": 0,
+      "disk_size_gb": 0.49,
+      "quality_score": 0.8,
+      "speed": null,
+      "modality": "stt",
+      "capabilities": [
+        {
+          "id": "stt",
+          "modality": "stt"
+        }
+      ],
+      "hardware_label": "CPU",
+      "gpu": "optional",
+      "internal": false,
+      "hf_repo": "Systran/faster-whisper-small",
+      "hf_revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "allow_patterns": null,
+      "weights_external": true,
+      "languages": [
+        "en",
+        "multilingual"
+      ],
+      "min_os_version": "1.0.0",
+      "min_ram_gb": 2.0
+    },
+    {
       "id": "whisper-tiny",
       "type": "pipeline",
       "category": "audio",
