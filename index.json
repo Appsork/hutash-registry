@@ -162,6 +162,19 @@
       "layout": "aggregator-3panel",
       "accepts": [],
       "permissions": []
+    },
+    {
+      "id": "remove-background",
+      "name": "Remove Background",
+      "description": "Remove Background models.",
+      "modality": "remove-background",
+      "primary_model_id": "birefnet-lite",
+      "icon": "remove-background",
+      "version": "1.0.0",
+      "layout": "aggregator-3panel",
+      "accepts": [],
+      "permissions": [],
+      "generated": true
     }
   ],
   "packages": [
@@ -198,6 +211,40 @@
         "en",
         "multilingual"
       ]
+    },
+    {
+      "id": "birefnet-lite",
+      "type": "pipeline",
+      "category": "image",
+      "hutash": "pipelines/birefnet-lite.hutashm",
+      "sha256": "2bbb3b660328199e8cd4d7bf5a6b5c5d2e113379fbb5a155f15d3c4b7ce20810",
+      "name": "BiRefNet lite",
+      "description": "Cut the subject out of a picture and leave the background transparent. Runs on any computer, with no graphics card needed.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "min_vram_gb": 0.0,
+      "disk_size_gb": 0.23,
+      "quality_score": 0.8,
+      "speed": null,
+      "modality": "remove-background",
+      "capabilities": [
+        {
+          "id": "remove-background",
+          "modality": "remove-background"
+        }
+      ],
+      "hardware_label": "CPU",
+      "gpu": "none",
+      "internal": false,
+      "hf_repo": "onnx-community/BiRefNet_lite-ONNX",
+      "hf_revision": "de15b22ba131738a16dff04aab8bdf8dc32e3ac1",
+      "allow_patterns": [
+        "onnx/model.onnx"
+      ],
+      "weights_external": true,
+      "language": "en",
+      "min_os_version": "1.0.2",
+      "min_ram_gb": 4.0
     },
     {
       "id": "chatterbox",
