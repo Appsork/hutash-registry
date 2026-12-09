@@ -1181,6 +1181,10 @@ refused in screens, docs and answers by `test_glossary_words`; the class names `
 
 ### `ModelsView` (the shared models screen)
 
+Since run 9C it has a **Language** filter (built from the models' own `languages`; `language` prop opens it narrowed,
+and says "No model covers <language> yet" when nothing does), and each card says what it covers ("English to Hindi",
+"40 languages").
+
 Not a YAML widget: the ONE models screen, written once from Studio's Marketplace (`src/models/ModelsView.tsx`,
 card in `src/models/modelRow.tsx`, styles `styles/marketplace-card.css`). Since run 6C the card IS Studio's: the same
 `marketplace-*` class names and markup (icon | name, capability tag and fit dot or pill | description | action; below it
