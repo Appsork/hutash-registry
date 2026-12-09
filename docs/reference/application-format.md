@@ -651,7 +651,7 @@ YAML itself never renders UI.
 |---|---|---|
 | `id` | **yes**, unique per workflow | What `${id.output}` / `${id.outputs.x}` reference. |
 | `name` | no, defaults to `id` | Shown in progress events. |
-| `type` | **yes** | `capability`, `ffmpeg`, `formatter`, `workflow`, `file_read`, or `file_write` — `runner.py`'s `_STEP_HANDLERS` dispatch table. Anything else fails at RUN time (not load time) with `unknown step type`. |
+| `type` | **yes** | `capability`, `ffmpeg`, `ffmpeg_recipe`, `picture`, `formatter`, `workflow`, `file_read`, or `file_write` — `runner.py`'s `_STEP_HANDLERS` dispatch table. Anything else fails at RUN time (not load time) with `unknown step type`. |
 | *everything else* | step-specific | Collected into `step.config` (every raw key except `id`/`name`/`type`) — each handler reads what it needs by key. |
 
 Every step's `config` values may contain `${...}` references, resolved
@@ -739,6 +739,27 @@ sound track, in the app's own words. Default: "This file has no sound, so there 
 A failed ffmpeg step reports that kind of plain sentence on its first line and the program's own output after it;
 screens show the first line and keep the rest under "Show details". A `stt` answer with no words at all ends the run
 with "No speech was found in this file." (`empty_result` in the capability catalogue).
+
+#### `type: ffmpeg_recipe` (`steps/ffmpeg_recipe_step.py`)
+
+A named recipe run by the bundled ffmpeg with a FIXED argument list: nothing the workflow or a person types is ever put in a shell string or read as an ffmpeg option, and the file names are separate arguments after `-i` and at the end.
+
+| Config key | Required? | Meaning |
+|---|---|---|
+| `recipe` | **yes** | `audio_mp3`, `audio_wav`, `audio_cut_silence` (mp3 with quiet of 0.7 s or more below -35 dB removed), `video_mp4`, `video_compress`, `video_gif` (first 10 seconds). |
+| `input` | **yes** | File-shaped or a literal path. |
+| `preset` | for two recipes | `video_compress`: `smaller` (720 high) or `tiny` (480 high); `video_gif`: `small` (320 wide) or `medium` (480). Variables allowed; the recipe's first preset is the default; anything else is refused. |
+| `no_sound_message` | no | The sentence for a file with no sound track. |
+
+Returns `{path, format}`, a new file in the run's scratch folder; the shell saves it beside the source and never over anything.
+
+#### `type: picture` (`steps/picture_step.py`)
+
+Resize or convert a picture without a model (Pillow, imported only when the step runs). Operation `resize` takes a preset (`large` 2048, `medium` 1280, `small` 640 pixels on the long side, or `half`) and never makes a picture bigger; operation `convert` takes `format` (`jpg`, `png` or `webp`; a picture with transparency saved as jpg is put on white). Returns `{path, format}`.
+
+#### `chunk:` on a `capability` step (`steps/chunked.py`)
+
+`chunk: {param, max_chars, clean}` makes the step read a long text in pieces: the text of `param` is cut at paragraph and sentence ends (about `DEFAULT_MAX_CHARS` characters a piece), the ordinary capability step runs once per piece, and the sound answers are joined into ONE wav. `clean: markdown` leaves out markdown marks so they are not spoken.
 
 #### `type: formatter` (`steps/formatter_step.py`)
 
