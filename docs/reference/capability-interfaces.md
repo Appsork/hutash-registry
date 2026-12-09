@@ -7,7 +7,7 @@ and these parameter names; it never needs to know which model the user
 selected.
 
 A capability is named by its **short id** — `stt`, `tts`, `translate`,
-`image`, `video`, `upscale`, `llm`, `audio-sep`, `music`, `voice-clone` — exactly
+`image`, `video`, `upscale`, `remove-background`, `llm`, `audio-sep`, `music`, `voice-clone` — exactly
 as a package declares it in `manifest.yaml` and exactly as
 `GET /catalogue?capability=<id>` matches it. There is no other spelling of
 a capability id and no alias for one.
@@ -25,7 +25,7 @@ or leaves out a required one.
 ## Where a capability is served
 
 A capability is served at `POST /{capability-id}`: `/stt`, `/tts`, `/translate`, `/image`,
-`/llm`, `/audio-sep`, `/music`, `/voice-clone`, `/video`, `/upscale`. The id is the key
+`/llm`, `/audio-sep`, `/music`, `/voice-clone`, `/video`, `/upscale`, `/remove-background`. The id is the key
 under `capabilities` in the manifest, which `@capability("<id>")` binds to a Python
 method; the method may be called anything (`separate`, `generate`, `transcribe`) and its
 name is never a route. A manifest does not declare an `endpoint`: there is one URL per
@@ -164,6 +164,21 @@ a voice-clone model is handed.
 
 The capability's modality is `upscale`. Studio has no Upscale feature yet, so
 such a model is reached by applications and workflows, not by a Studio page.
+
+## remove-background
+
+```yaml
+inputs:
+  image: {type: image_file, required: true}
+outputs:
+  image: png bytes
+```
+
+Cuts the subject out of a picture. The result is the same picture, the same size, as a PNG whose background is
+transparent (an alpha channel); the subject is left as it was. The input is named `image`, as for `upscale`.
+
+The capability's modality is `remove-background`. Studio has no feature for it, so such a model is reached by
+applications and workflows, not by a Studio page.
 
 ## inpaint — proposed, not yet standard
 

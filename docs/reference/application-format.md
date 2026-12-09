@@ -1393,6 +1393,7 @@ so a workflow author does not have to leave this page.
 | `voice-clone` | `text` (optional: `reference_audio`) | `audio` |
 | `video` | `prompt` (optional: `width`, `height`, `num_frames`, `num_steps`) | `video` |
 | `upscale` | `image` (optional: `scale`) | `image` |
+| `remove-background` | `image` | `image` |
 
 A step that uses another spelling, a bare `input:`, or leaves out a required
 parameter is refused when the app starts and again on every run.
