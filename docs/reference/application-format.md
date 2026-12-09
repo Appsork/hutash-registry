@@ -1147,6 +1147,22 @@ page's grouping, and `vertical.yaml`'s `setup.required_capabilities` all
 actually key off of; the Go-side `capabilities` field plays no part in
 it for an application.
 
+### Tool sets: `surface: actions` (run 9C)
+
+A package that is only quick actions: no window, no project. It installs and runs like any application (the same
+generated backend runs its workflows), and declares:
+
+```yaml
+type: application
+surface: actions
+capabilities_needed: [upscale]
+quick_actions: [...]          # at least one (docs/design/quick-action-template.md)
+```
+
+`application/vertical.yaml` holds `app:` and `workflows:` only. The package check refuses any other `surface` value, a
+tool set with no quick action (`surface.no-actions`), and one with `pages:` or `tasks:` (`surface.has-window`). The
+shell gives it no Home tile and no tab; the Store lists it under "Quick actions".
+
 ### `application/config/app.yaml` (or legacy `application/config.yaml`) — application-only
 
 Merged on top of `manifest.yaml` (`dev_packages.parse_local_application`,
