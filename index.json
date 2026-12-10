@@ -1510,7 +1510,7 @@
       "type": "pipeline",
       "category": "audio",
       "hutash": "pipelines/whisper-small.hutashm",
-      "sha256": "e8dfa13de18d7de20226292539fd5a59c19db7d17b9734b84a77a466badb5d95",
+      "sha256": "15c480718861f9d5e7200c5e6ac2a5bc4d642eb146cc0690058e0db4e79bf994",
       "name": "Whisper Small",
       "description": "Middle-sized multilingual transcription, more accurate than Tiny and light enough for a 4 GB graphics card or a plain CPU.",
       "version": "1.0.0",
