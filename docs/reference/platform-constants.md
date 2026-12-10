@@ -58,7 +58,7 @@ Other platform constants the audit lists and the scan cannot see by name (AUDIT-
 | `packages/hutash_workflow/server/services/os_backend.py` | `8780` | Fixed platform address (C1): the engine and the OS backend; every app's own port comes from the engine's pool. |
 | `packages/hutash_workflow/server/services/os_backend.py` | `hutashd.json` | The engine's config and token file (C3, C4): the one place the session token and engine settings live. |
 | `packages/hutash_workflow/server/services/project_manager.py` | `MAX_TEXT_BYTES` | A size or count limit so one run, message or file cannot exhaust memory or the screen (C7, resource limit). |
-| `packages/hutash_workflow/steps/capability_step.py` | `DEFAULT_TIMEOUT_SECONDS`, `MANIFEST_TIMEOUT_SECONDS` | A time limit so a stuck call cannot hang the OS (resource limit). |
+| `packages/hutash_workflow/steps/capability_step.py` | `CONNECT_TIMEOUT_SECONDS`, `DEFAULT_TIMEOUT_SECONDS`, `MANIFEST_TIMEOUT_SECONDS` | A time limit so a stuck call cannot hang the OS (resource limit). |
 | `packages/hutash_workflow/task_format.py` | `MAX_DESCRIPTION`, `MAX_TASKS`, `MAX_TITLE` | A size or count limit so one run, message or file cannot exhaust memory or the screen (C7, resource limit). |
 | `packages/hutash_workflow/trigger_format.py` | `MAX_CONCURRENCY`, `MAX_LABEL`, `MAX_NAME`, `MAX_PRESETS` | A size or count limit so one run, message or file cannot exhaust memory or the screen (C7, resource limit). |
 | `src-tauri/src/commands/identity.rs` | `hutashd.json` | The engine's config and token file (C3, C4): the one place the session token and engine settings live. |
