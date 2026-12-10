@@ -287,6 +287,13 @@
       "low_vram_capable": false,
       "languages": [
         "en"
+      ],
+      "voices": [
+        {
+          "id": "default",
+          "name": "Default voice",
+          "language": ""
+        }
       ]
     },
     {
@@ -502,10 +509,10 @@
       "type": "pipeline",
       "category": "audio",
       "hutash": "pipelines/kokoro.hutashm",
-      "sha256": "196519e70f4d1e45437244c64e93f367cd251cc7d3be3e710a4a9f65894d0be1",
+      "sha256": "5b7ffece5d978f211680377613f0223337750033ba64429ff12aab85ff384ba0",
       "name": "Kokoro",
       "description": "Natural-sounding text-to-speech with multiple voice presets and speaking styles.",
-      "version": "1.0.18",
+      "version": "1.0.19",
       "license": "Apache-2.0",
       "min_vram_gb": 0,
       "disk_size_gb": 0.4,
@@ -537,6 +544,283 @@
         "hi",
         "it",
         "pt"
+      ],
+      "voices": [
+        {
+          "id": "af_heart",
+          "name": "Heart",
+          "language": "en"
+        },
+        {
+          "id": "af_bella",
+          "name": "Bella",
+          "language": "en"
+        },
+        {
+          "id": "af_nicole",
+          "name": "Nicole",
+          "language": "en"
+        },
+        {
+          "id": "af_sarah",
+          "name": "Sarah",
+          "language": "en"
+        },
+        {
+          "id": "af_aoede",
+          "name": "Aoede",
+          "language": "en"
+        },
+        {
+          "id": "af_kore",
+          "name": "Kore",
+          "language": "en"
+        },
+        {
+          "id": "af_alloy",
+          "name": "Alloy",
+          "language": "en"
+        },
+        {
+          "id": "af_nova",
+          "name": "Nova",
+          "language": "en"
+        },
+        {
+          "id": "af_sky",
+          "name": "Sky",
+          "language": "en"
+        },
+        {
+          "id": "af_jessica",
+          "name": "Jessica",
+          "language": "en"
+        },
+        {
+          "id": "af_river",
+          "name": "River",
+          "language": "en"
+        },
+        {
+          "id": "am_fenrir",
+          "name": "Fenrir",
+          "language": "en"
+        },
+        {
+          "id": "am_michael",
+          "name": "Michael",
+          "language": "en"
+        },
+        {
+          "id": "am_puck",
+          "name": "Puck",
+          "language": "en"
+        },
+        {
+          "id": "am_echo",
+          "name": "Echo",
+          "language": "en"
+        },
+        {
+          "id": "am_eric",
+          "name": "Eric",
+          "language": "en"
+        },
+        {
+          "id": "am_liam",
+          "name": "Liam",
+          "language": "en"
+        },
+        {
+          "id": "am_onyx",
+          "name": "Onyx",
+          "language": "en"
+        },
+        {
+          "id": "am_adam",
+          "name": "Adam",
+          "language": "en"
+        },
+        {
+          "id": "am_santa",
+          "name": "Santa",
+          "language": "en"
+        },
+        {
+          "id": "bf_emma",
+          "name": "Emma",
+          "language": "en"
+        },
+        {
+          "id": "bf_isabella",
+          "name": "Isabella",
+          "language": "en"
+        },
+        {
+          "id": "bf_alice",
+          "name": "Alice",
+          "language": "en"
+        },
+        {
+          "id": "bf_lily",
+          "name": "Lily",
+          "language": "en"
+        },
+        {
+          "id": "bm_fable",
+          "name": "Fable",
+          "language": "en"
+        },
+        {
+          "id": "bm_george",
+          "name": "George",
+          "language": "en"
+        },
+        {
+          "id": "bm_daniel",
+          "name": "Daniel",
+          "language": "en"
+        },
+        {
+          "id": "bm_lewis",
+          "name": "Lewis",
+          "language": "en"
+        },
+        {
+          "id": "ef_dora",
+          "name": "Dora",
+          "language": "es"
+        },
+        {
+          "id": "em_alex",
+          "name": "Alex",
+          "language": "es"
+        },
+        {
+          "id": "em_santa",
+          "name": "Santa",
+          "language": "es"
+        },
+        {
+          "id": "ff_siwis",
+          "name": "Siwis",
+          "language": "fr"
+        },
+        {
+          "id": "hf_alpha",
+          "name": "Alpha",
+          "language": "hi"
+        },
+        {
+          "id": "hf_beta",
+          "name": "Beta",
+          "language": "hi"
+        },
+        {
+          "id": "hm_omega",
+          "name": "Omega",
+          "language": "hi"
+        },
+        {
+          "id": "hm_psi",
+          "name": "Psi",
+          "language": "hi"
+        },
+        {
+          "id": "if_sara",
+          "name": "Sara",
+          "language": "it"
+        },
+        {
+          "id": "im_nicola",
+          "name": "Nicola",
+          "language": "it"
+        },
+        {
+          "id": "pf_dora",
+          "name": "Dora",
+          "language": "pt"
+        },
+        {
+          "id": "pm_alex",
+          "name": "Alex",
+          "language": "pt"
+        },
+        {
+          "id": "pm_santa",
+          "name": "Santa",
+          "language": "pt"
+        },
+        {
+          "id": "jf_alpha",
+          "name": "Alpha",
+          "language": "ja"
+        },
+        {
+          "id": "jf_gongitsune",
+          "name": "Gongitsune",
+          "language": "ja"
+        },
+        {
+          "id": "jf_nezumi",
+          "name": "Nezumi",
+          "language": "ja"
+        },
+        {
+          "id": "jf_tebukuro",
+          "name": "Tebukuro",
+          "language": "ja"
+        },
+        {
+          "id": "jm_kumo",
+          "name": "Kumo",
+          "language": "ja"
+        },
+        {
+          "id": "zf_xiaobei",
+          "name": "Xiaobei",
+          "language": "zh"
+        },
+        {
+          "id": "zf_xiaoni",
+          "name": "Xiaoni",
+          "language": "zh"
+        },
+        {
+          "id": "zf_xiaoxiao",
+          "name": "Xiaoxiao",
+          "language": "zh"
+        },
+        {
+          "id": "zf_xiaoyi",
+          "name": "Xiaoyi",
+          "language": "zh"
+        },
+        {
+          "id": "zm_yunjian",
+          "name": "Yunjian",
+          "language": "zh"
+        },
+        {
+          "id": "zm_yunxi",
+          "name": "Yunxi",
+          "language": "zh"
+        },
+        {
+          "id": "zm_yunxia",
+          "name": "Yunxia",
+          "language": "zh"
+        },
+        {
+          "id": "zm_yunyang",
+          "name": "Yunyang",
+          "language": "zh"
+        }
+      ],
+      "speeds": [
+        1.0,
+        0.8,
+        1.2
       ],
       "min_os_version": "1.0.2",
       "min_ram_gb": 2.0
@@ -835,6 +1119,10 @@
       ],
       "weights_external": true,
       "language": "en",
+      "scales": [
+        2,
+        4
+      ],
       "min_os_version": "1.0.2",
       "min_ram_gb": 4.0
     },
@@ -941,6 +1229,203 @@
         "ne",
         "sa",
         "en"
+      ],
+      "voices": [
+        {
+          "id": "",
+          "name": "Use the Language and Gender settings",
+          "language": ""
+        },
+        {
+          "id": "hi-male",
+          "name": "Hindi (Male)",
+          "language": ""
+        },
+        {
+          "id": "hi-female",
+          "name": "Hindi (Female)",
+          "language": ""
+        },
+        {
+          "id": "bn-male",
+          "name": "Bengali (Male)",
+          "language": ""
+        },
+        {
+          "id": "bn-female",
+          "name": "Bengali (Female)",
+          "language": ""
+        },
+        {
+          "id": "mr-male",
+          "name": "Marathi (Male)",
+          "language": ""
+        },
+        {
+          "id": "mr-female",
+          "name": "Marathi (Female)",
+          "language": ""
+        },
+        {
+          "id": "te-male",
+          "name": "Telugu (Male)",
+          "language": ""
+        },
+        {
+          "id": "te-female",
+          "name": "Telugu (Female)",
+          "language": ""
+        },
+        {
+          "id": "kn-male",
+          "name": "Kannada (Male)",
+          "language": ""
+        },
+        {
+          "id": "kn-female",
+          "name": "Kannada (Female)",
+          "language": ""
+        },
+        {
+          "id": "bho-male",
+          "name": "Bhojpuri (Male)",
+          "language": ""
+        },
+        {
+          "id": "bho-female",
+          "name": "Bhojpuri (Female)",
+          "language": ""
+        },
+        {
+          "id": "mag-male",
+          "name": "Magahi (Male)",
+          "language": ""
+        },
+        {
+          "id": "mag-female",
+          "name": "Magahi (Female)",
+          "language": ""
+        },
+        {
+          "id": "hne-male",
+          "name": "Chhattisgarhi (Male)",
+          "language": ""
+        },
+        {
+          "id": "hne-female",
+          "name": "Chhattisgarhi (Female)",
+          "language": ""
+        },
+        {
+          "id": "mai-male",
+          "name": "Maithili (Male)",
+          "language": ""
+        },
+        {
+          "id": "mai-female",
+          "name": "Maithili (Female)",
+          "language": ""
+        },
+        {
+          "id": "as-male",
+          "name": "Assamese (Male)",
+          "language": ""
+        },
+        {
+          "id": "as-female",
+          "name": "Assamese (Female)",
+          "language": ""
+        },
+        {
+          "id": "brx-male",
+          "name": "Bodo (Male)",
+          "language": ""
+        },
+        {
+          "id": "brx-female",
+          "name": "Bodo (Female)",
+          "language": ""
+        },
+        {
+          "id": "doi-male",
+          "name": "Dogri (Male)",
+          "language": ""
+        },
+        {
+          "id": "doi-female",
+          "name": "Dogri (Female)",
+          "language": ""
+        },
+        {
+          "id": "gu-male",
+          "name": "Gujarati (Male)",
+          "language": ""
+        },
+        {
+          "id": "gu-female",
+          "name": "Gujarati (Female)",
+          "language": ""
+        },
+        {
+          "id": "ml-male",
+          "name": "Malayalam (Male)",
+          "language": ""
+        },
+        {
+          "id": "ml-female",
+          "name": "Malayalam (Female)",
+          "language": ""
+        },
+        {
+          "id": "pa-male",
+          "name": "Punjabi (Male)",
+          "language": ""
+        },
+        {
+          "id": "pa-female",
+          "name": "Punjabi (Female)",
+          "language": ""
+        },
+        {
+          "id": "ta-male",
+          "name": "Tamil (Male)",
+          "language": ""
+        },
+        {
+          "id": "ta-female",
+          "name": "Tamil (Female)",
+          "language": ""
+        },
+        {
+          "id": "ne-male",
+          "name": "Nepali (Male)",
+          "language": ""
+        },
+        {
+          "id": "ne-female",
+          "name": "Nepali (Female)",
+          "language": ""
+        },
+        {
+          "id": "sa-male",
+          "name": "Sanskrit (Male)",
+          "language": ""
+        },
+        {
+          "id": "sa-female",
+          "name": "Sanskrit (Female)",
+          "language": ""
+        },
+        {
+          "id": "en-male",
+          "name": "English (India) (Male)",
+          "language": ""
+        },
+        {
+          "id": "en-female",
+          "name": "English (India) (Female)",
+          "language": ""
+        }
       ]
     },
     {
