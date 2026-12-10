@@ -177,6 +177,81 @@
       "generated": true
     }
   ],
+  "capability_records_schema_version": 1,
+  "capability_records": [
+    {
+      "id": "remove-background",
+      "title": "Remove background",
+      "verb": "Cut the subject out of a picture and make the background transparent.",
+      "inputs": [
+        {
+          "kind": "image",
+          "name": "image",
+          "required": true
+        }
+      ],
+      "outputs": [
+        "image"
+      ],
+      "options": [],
+      "words": {
+        "running": "Removing the background...",
+        "done": "Background removed",
+        "empty": "Nothing was produced."
+      },
+      "icon": "M4,4 L8,4 M16,4 L20,4 M4,20 L8,20 M16,20 L20,20 M4,4 L4,8 M20,4 L20,8 M4,16 L4,20 M20,16 L20,20 M12,8 A2,2 0 1,0 12,12 A2,2 0 1,0 12,8 M8,17 A4,3 0 0 1 16,17",
+      "color": "#80DEEA",
+      "needs_primitives_version": 1,
+      "doors": [
+        "studio",
+        "quick_action",
+        "cli",
+        "mcp",
+        "hanu"
+      ],
+      "long_running": false
+    },
+    {
+      "id": "upscale",
+      "title": "Upscale",
+      "verb": "Make a picture bigger and sharper.",
+      "inputs": [
+        {
+          "kind": "image",
+          "name": "image",
+          "required": true
+        }
+      ],
+      "outputs": [
+        "image"
+      ],
+      "options": [
+        {
+          "id": "scale",
+          "primitive": "choice",
+          "label": "How much bigger",
+          "choices_from": "scales",
+          "default": "4"
+        }
+      ],
+      "words": {
+        "running": "Upscaling...",
+        "done": "Upscaled",
+        "empty": "Nothing was produced."
+      },
+      "icon": "M3,9 L3,19 A2,2 0 0 0 5,21 L15,21 M3,9 L3,5 A2,2 0 0 1 5,3 L9,3 M21,15 L21,19 A2,2 0 0 1 19,21 M13,11 L21,3 M15,3 L21,3 L21,9",
+      "color": "#FFAB91",
+      "needs_primitives_version": 1,
+      "doors": [
+        "studio",
+        "quick_action",
+        "cli",
+        "mcp",
+        "hanu"
+      ],
+      "long_running": true
+    }
+  ],
   "packages": [
     {
       "id": "ace-step-1.5",
