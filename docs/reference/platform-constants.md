@@ -114,3 +114,4 @@ Other platform constants the audit lists and the scan cannot see by name (AUDIT-
 | `api/services/trigger_state.py` | `MAX_FAVOURITES` | "Ask each time" puts the favourites in the right-click menu, so the list is held to five to stay readable. |
 | `src/components/QuickActions/choice.ts` | `MAX_FAVOURITES` | The same five, so the page stops offering to add before the backend would refuse. |
 | `packages/hutash_workflow/steps/chunked.py` | `DEFAULT_MAX_CHARS` | A size limit: how much text a speech model is asked to speak at once (1200 characters, a few paragraphs); a longer text is spoken in pieces and joined (run 9D). |
+| `packages/hutash_workflow/trigger_format.py` | `MAX_VISIBLE_OPTIONS` | A size limit: how many options an action shows before the rest go under More options (3, so the details panel stays readable at a glance); a manifest that shows more is refused (run 9F).
