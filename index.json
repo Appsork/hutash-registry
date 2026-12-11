@@ -180,27 +180,80 @@
   "capability_records_schema_version": 1,
   "capability_records": [
     {
-      "id": "remove-background",
-      "title": "Remove background",
-      "verb": "Cut the subject out of a picture and make the background transparent.",
+      "id": "stt",
+      "title": "Speech to text",
+      "verb": "Turn speech in a recording into text.",
       "inputs": [
         {
-          "kind": "image",
-          "name": "image",
+          "kind": "audio",
+          "name": "audio",
           "required": true
         }
       ],
       "outputs": [
-        "image"
+        "text",
+        "subtitles"
       ],
-      "options": [],
+      "options": [
+        {
+          "id": "language",
+          "primitive": "choice",
+          "label": "Language spoken",
+          "choices_from": "languages"
+        }
+      ],
       "words": {
-        "running": "Removing the background...",
-        "done": "Background removed",
+        "running": "Transcribing...",
+        "done": "Transcribed",
+        "empty": "No speech was found in this file."
+      },
+      "icon": "M4,5 A2,2 0 0 1 6,3 L18,3 A2,2 0 0 1 20,5 L20,14 A2,2 0 0 1 18,16 L11,16 L7,20 L7,16 L6,16 A2,2 0 0 1 4,14 Z M8,8 L16,8 M8,11 L13,11",
+      "color": "#81D4FA",
+      "needs_primitives_version": 1,
+      "doors": [
+        "studio",
+        "quick_action",
+        "cli",
+        "mcp",
+        "hanu"
+      ],
+      "long_running": true
+    },
+    {
+      "id": "tts",
+      "title": "Text to speech",
+      "verb": "Turn text into natural speech.",
+      "inputs": [
+        {
+          "kind": "text",
+          "name": "text",
+          "required": true
+        }
+      ],
+      "outputs": [
+        "audio"
+      ],
+      "options": [
+        {
+          "id": "voice",
+          "primitive": "choice",
+          "label": "Voice",
+          "choices_from": "voices"
+        },
+        {
+          "id": "speed",
+          "primitive": "choice",
+          "label": "Speaking speed",
+          "choices_from": "speeds"
+        }
+      ],
+      "words": {
+        "running": "Creating audio...",
+        "done": "Audio ready",
         "empty": "Nothing was produced."
       },
-      "icon": "M4,4 L8,4 M16,4 L20,4 M4,20 L8,20 M16,20 L20,20 M4,4 L4,8 M20,4 L20,8 M4,16 L4,20 M20,16 L20,20 M12,8 A2,2 0 1,0 12,12 A2,2 0 1,0 12,8 M8,17 A4,3 0 0 1 16,17",
-      "color": "#80DEEA",
+      "icon": "M9,6 A3,3 0 0 1 15,6 L15,12 A3,3 0 0 1 9,12 Z M5,11 A7,7 0 0 0 19,11 M12,18 L12,21",
+      "color": "#B39DDB",
       "needs_primitives_version": 1,
       "doors": [
         "studio",
@@ -210,6 +263,216 @@
         "hanu"
       ],
       "long_running": false
+    },
+    {
+      "id": "translate",
+      "title": "Translation",
+      "verb": "Turn text into another language.",
+      "inputs": [
+        {
+          "kind": "text",
+          "name": "text",
+          "required": true
+        }
+      ],
+      "outputs": [
+        "text"
+      ],
+      "options": [
+        {
+          "id": "source_lang",
+          "primitive": "choice",
+          "label": "From",
+          "choices_from": "languages"
+        },
+        {
+          "id": "target_lang",
+          "primitive": "choice",
+          "label": "To",
+          "choices_from": "languages"
+        }
+      ],
+      "words": {
+        "running": "Translating...",
+        "done": "Translated",
+        "empty": "Nothing was produced."
+      },
+      "icon": "M4,5 L11,5 M7,3 L7,7 M5,7 A9,9 0 0,0 10,13 M13,20 L17,11 L21,20 M14.5,17 L19.5,17",
+      "color": "#A5D6A7",
+      "needs_primitives_version": 1,
+      "doors": [
+        "studio",
+        "quick_action",
+        "cli",
+        "mcp",
+        "hanu"
+      ],
+      "long_running": false
+    },
+    {
+      "id": "image",
+      "title": "Image",
+      "verb": "Create a picture from a description.",
+      "inputs": [
+        {
+          "kind": "text",
+          "name": "prompt",
+          "required": true
+        }
+      ],
+      "outputs": [
+        "image"
+      ],
+      "options": [],
+      "words": {
+        "running": "Creating the picture...",
+        "done": "Picture ready",
+        "empty": "Nothing was produced."
+      },
+      "icon": "M3,5 A2,2 0 0 1 5,3 L19,3 A2,2 0 0 1 21,5 L21,19 A2,2 0 0 1 19,21 L5,21 A2,2 0 0 1 3,19 Z M8,9.5 A1.5,1.5 0 1,0 11,9.5 A1.5,1.5 0 1,0 8,9.5 M3,17 L9,11 L13,15 L16,12 L21,17",
+      "color": "#9FA8DA",
+      "needs_primitives_version": 1,
+      "doors": [
+        "studio",
+        "quick_action",
+        "cli",
+        "mcp",
+        "hanu"
+      ],
+      "long_running": true
+    },
+    {
+      "id": "llm",
+      "title": "Chat",
+      "verb": "Write and answer in text.",
+      "inputs": [
+        {
+          "kind": "text",
+          "name": "prompt",
+          "required": true
+        }
+      ],
+      "outputs": [
+        "text"
+      ],
+      "options": [],
+      "words": {
+        "running": "Writing...",
+        "done": "Written",
+        "empty": "Nothing was produced."
+      },
+      "icon": "M4,5 A2,2 0 0 1 6,3 L18,3 A2,2 0 0 1 20,5 L20,14 A2,2 0 0 1 18,16 L9,16 L5,20 L5,16 L6,16 A2,2 0 0 1 4,14 Z M7.75,9.5 A0.75,0.75 0 1,0 9.25,9.5 A0.75,0.75 0 1,0 7.75,9.5 M11.25,9.5 A0.75,0.75 0 1,0 12.75,9.5 A0.75,0.75 0 1,0 11.25,9.5 M14.75,9.5 A0.75,0.75 0 1,0 16.25,9.5 A0.75,0.75 0 1,0 14.75,9.5",
+      "color": "#E5A54B",
+      "needs_primitives_version": 1,
+      "doors": [
+        "studio",
+        "quick_action",
+        "cli",
+        "mcp",
+        "hanu"
+      ],
+      "long_running": false
+    },
+    {
+      "id": "music",
+      "title": "Music",
+      "verb": "Create music from a description.",
+      "inputs": [
+        {
+          "kind": "text",
+          "name": "prompt",
+          "required": true
+        }
+      ],
+      "outputs": [
+        "audio"
+      ],
+      "options": [],
+      "words": {
+        "running": "Composing...",
+        "done": "Music ready",
+        "empty": "Nothing was produced."
+      },
+      "icon": "M9,18 L9,5 L20,3 L20,16 M3,18 A3,3 0 1,0 9,18 A3,3 0 1,0 3,18 M14,16 A3,3 0 1,0 20,16 A3,3 0 1,0 14,16",
+      "color": "#F48FB1",
+      "needs_primitives_version": 1,
+      "doors": [
+        "studio",
+        "quick_action",
+        "cli",
+        "mcp",
+        "hanu"
+      ],
+      "long_running": true
+    },
+    {
+      "id": "voice-clone",
+      "title": "Voice clone",
+      "verb": "Speak text in a voice you provide.",
+      "inputs": [
+        {
+          "kind": "text",
+          "name": "text",
+          "required": true
+        },
+        {
+          "kind": "audio",
+          "name": "reference_audio",
+          "required": false
+        }
+      ],
+      "outputs": [
+        "audio"
+      ],
+      "options": [],
+      "words": {
+        "running": "Creating audio...",
+        "done": "Audio ready",
+        "empty": "Nothing was produced."
+      },
+      "icon": "M4,6 A3,3 0 0 1 10,6 L10,10 A3,3 0 0 1 4,10 Z M2,11 A5,5 0 0 0 12,11 M7,16 L7,20 M16,8 L16,16 M19,5 L19,19 M22,9 L22,15",
+      "color": "#80CBC4",
+      "needs_primitives_version": 1,
+      "doors": [
+        "studio",
+        "quick_action",
+        "cli",
+        "mcp",
+        "hanu"
+      ],
+      "long_running": false
+    },
+    {
+      "id": "video",
+      "title": "Video",
+      "verb": "Create a short video from a description.",
+      "inputs": [
+        {
+          "kind": "text",
+          "name": "prompt",
+          "required": true
+        }
+      ],
+      "outputs": [
+        "video"
+      ],
+      "options": [],
+      "words": {
+        "running": "Creating the video...",
+        "done": "Video ready",
+        "empty": "Nothing was produced."
+      },
+      "icon": "M3,5 A2,2 0 0 1 5,3 L19,3 A2,2 0 0 1 21,5 L21,19 A2,2 0 0 1 19,21 L5,21 A2,2 0 0 1 3,19 Z M3,9 L21,9 M3,15 L21,15 M8,3 L8,21 M16,3 L16,21",
+      "color": "#F48FB1",
+      "needs_primitives_version": 1,
+      "doors": [
+        "studio",
+        "quick_action",
+        "cli",
+        "mcp",
+        "hanu"
+      ],
+      "long_running": true
     },
     {
       "id": "upscale",
@@ -250,6 +513,38 @@
         "hanu"
       ],
       "long_running": true
+    },
+    {
+      "id": "remove-background",
+      "title": "Remove background",
+      "verb": "Cut the subject out of a picture and make the background transparent.",
+      "inputs": [
+        {
+          "kind": "image",
+          "name": "image",
+          "required": true
+        }
+      ],
+      "outputs": [
+        "image"
+      ],
+      "options": [],
+      "words": {
+        "running": "Removing the background...",
+        "done": "Background removed",
+        "empty": "Nothing was produced."
+      },
+      "icon": "M4,4 L8,4 M16,4 L20,4 M4,20 L8,20 M16,20 L20,20 M4,4 L4,8 M20,4 L20,8 M4,16 L4,20 M20,16 L20,20 M12,8 A2,2 0 1,0 12,12 A2,2 0 1,0 12,8 M8,17 A4,3 0 0 1 16,17",
+      "color": "#80DEEA",
+      "needs_primitives_version": 1,
+      "doors": [
+        "studio",
+        "quick_action",
+        "cli",
+        "mcp",
+        "hanu"
+      ],
+      "long_running": false
     }
   ],
   "packages": [
