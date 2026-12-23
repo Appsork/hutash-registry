@@ -819,10 +819,10 @@
       "type": "pipeline",
       "category": "LLM",
       "hutash": "pipelines/gemma4-e4b.hutashm",
-      "sha256": "139cac2ce7a56f5d31c7dfbdd702eb198496117da23561a083ac9411c4be80aa",
+      "sha256": "6cd4b2a4892d2143bde84f16e9be5b0564f2c7c313645c3ae3cea3bb1793bbdf",
       "name": "Gemma 4 E4B",
       "description": "General-purpose 4B parameter language model (GGUF) with native tool calling.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "license": "Apache-2.0",
       "min_vram_gb": 6.0,
       "disk_size_gb": 5.98,
@@ -1418,10 +1418,10 @@
       "type": "pipeline",
       "category": "LLM",
       "hutash": "pipelines/qwen3-1.7b.hutashm",
-      "sha256": "58bfc1a53e11a3dc83fb5e4bd7df6ad66c87f0925f57f996466de62a63078265",
+      "sha256": "366ffd8c675915832779398837a49fd0599137ddeed29f4aba1babbd80ff139d",
       "name": "Qwen3 1.7B",
       "description": "General-purpose 1.7B parameter language model (GGUF).",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "license": "Apache-2.0",
       "min_vram_gb": 3,
       "disk_size_gb": 2.82,
@@ -1478,10 +1478,10 @@
       "type": "pipeline",
       "category": "LLM",
       "hutash": "pipelines/qwen3.5-4b.hutashm",
-      "sha256": "f1c4bdc0cb8ceacce110b2fdf18eb0e140584151b8ab72a1a921d799e41dcf84",
+      "sha256": "b326704588a7f99e184e21301041f1db6abd3f15caa36bfa9717d10678fef6cb",
       "name": "Qwen3.5 4B",
       "description": "General-purpose 4B parameter language model (GGUF) with native tool calling.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "license": "Apache-2.0",
       "min_vram_gb": 4.0,
       "disk_size_gb": 3.75,
@@ -2105,10 +2105,10 @@
       "type": "application",
       "category": "Audio Tools",
       "hutash": "apps/hutash-podcast.hutash",
-      "sha256": "27b0e7d741df120beb421cb9a64e2cfe24cc3ab9bac9c2ab9c4f2a3947be88b1",
+      "sha256": "d1b3bc686b684f91c34e06f8f032f519fdcb30ebf878cb383638579a547a309b",
       "name": "Hutash Podcast (Beta)",
       "description": "Turn podcast episodes into transcripts, show notes, and chapters",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "license": "MIT",
       "min_vram_gb": 0,
       "disk_size_gb": null,
@@ -2123,7 +2123,7 @@
       "hf_revision": null,
       "allow_patterns": null,
       "weights_external": false,
-      "min_os_version": "1.0.11",
+      "min_os_version": "1.0.12",
       "requires": {
         "kit": 1,
         "widgets": [
@@ -2142,6 +2142,170 @@
           "tabbed_panel",
           "text_input"
         ]
+      },
+      "tasks": [
+        {
+          "title": "Prepare a whole episode",
+          "description": "Transcript, show notes and chapters in one run",
+          "icon": "sparkles",
+          "opens": "full-process"
+        },
+        {
+          "title": "Turn an episode into text",
+          "description": "Get a timed transcript of the recording",
+          "icon": "mic",
+          "opens": "transcribe"
+        },
+        {
+          "title": "Write show notes",
+          "description": "Listen to the episode and write the summary and quotes",
+          "icon": "doc",
+          "opens": "notes-only"
+        },
+        {
+          "title": "Mark the chapters",
+          "description": "Find where each topic starts",
+          "icon": "list",
+          "opens": "chapters-only"
+        },
+        {
+          "title": "Write a post to share it",
+          "description": "A short blurb for social media",
+          "icon": "doc",
+          "opens": "social-blurb"
+        }
+      ],
+      "workflows": [
+        {
+          "id": "blurb-only",
+          "label": "Summary and Social Blurb from audio",
+          "inputs": {
+            "media_file": {
+              "type": "file",
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "chapters-only",
+          "label": "Chapters from audio",
+          "inputs": {
+            "media_file": {
+              "type": "file",
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "chapters",
+          "label": "Chapters",
+          "inputs": {
+            "transcript": {
+              "type": "text",
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "full-process",
+          "label": "Full Episode",
+          "inputs": {
+            "media_file": {
+              "type": "file",
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "notes-only",
+          "label": "Show Notes from audio",
+          "inputs": {
+            "media_file": {
+              "type": "file",
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "show-notes",
+          "label": "Show Notes",
+          "inputs": {
+            "transcript": {
+              "type": "text",
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "social-blurb",
+          "label": "Summary and Social Blurb",
+          "inputs": {
+            "transcript": {
+              "type": "text",
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "transcribe",
+          "label": "Transcribe",
+          "inputs": {
+            "media_file": {
+              "type": "file",
+              "required": true
+            }
+          }
+        }
+      ],
+      "triggers": [
+        {
+          "id": "transcribe-episode",
+          "kind": "file_menu",
+          "workflow": "transcribe",
+          "operation": null,
+          "accepts": [
+            ".mp3",
+            ".wav",
+            ".m4a"
+          ],
+          "label": "Transcribe episode",
+          "input": "media_file",
+          "output": {
+            "use": "transcript",
+            "type": "srt",
+            "name": null
+          },
+          "presettable": [],
+          "presets": [],
+          "offer_at_install": false,
+          "concurrency": 1
+        },
+        {
+          "id": "show-notes",
+          "kind": "file_menu",
+          "workflow": "notes-only",
+          "operation": null,
+          "accepts": [
+            ".mp3",
+            ".wav",
+            ".m4a"
+          ],
+          "label": "Write show notes",
+          "input": "media_file",
+          "output": {
+            "use": "notes",
+            "type": "txt",
+            "name": null
+          },
+          "presettable": [],
+          "presets": [],
+          "offer_at_install": false,
+          "concurrency": 1
+        }
+      ],
+      "trigger_capabilities": {
+        "transcribe-episode": "stt",
+        "show-notes": "stt,llm"
       }
     },
     {
@@ -2149,10 +2313,10 @@
       "type": "application",
       "category": "creative",
       "hutash": "apps/hutash-studio.hutash",
-      "sha256": "8ae1ff6613b6160a6bbbe43b2c5685ea3ec3339885cc42e702fb42e52ecab98b",
+      "sha256": "e1e60594616dcfbd7ded15a66e842254a204600af621c048e8768c52c0e70062",
       "name": "Hutash Studio",
       "description": "Local AI creative studio -- voiceover, music, transcription, and more, all running on your machine.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Hutash License v1.0",
       "min_vram_gb": 0,
       "disk_size_gb": null,
@@ -2166,17 +2330,61 @@
       "hf_repo": null,
       "hf_revision": null,
       "allow_patterns": null,
-      "weights_external": false
+      "weights_external": false,
+      "tasks": [
+        {
+          "title": "Make a voiceover",
+          "description": "Turn a script into spoken audio",
+          "icon": "mic",
+          "opens": "voiceover"
+        },
+        {
+          "title": "Make music",
+          "description": "Describe a track and get it made",
+          "icon": "music",
+          "opens": "music"
+        },
+        {
+          "title": "Clone a voice",
+          "description": "Make a voice from a short sample",
+          "icon": "mic",
+          "opens": "clone-voice"
+        },
+        {
+          "title": "Turn speech into text",
+          "description": "Get a transcript from a recording",
+          "icon": "file-text",
+          "opens": "transcribe"
+        },
+        {
+          "title": "Translate text",
+          "description": "Into another language",
+          "icon": "globe",
+          "opens": "translate"
+        },
+        {
+          "title": "Make an image",
+          "description": "Describe a picture and get it made",
+          "icon": "image",
+          "opens": "image"
+        },
+        {
+          "title": "Make a video",
+          "description": "Describe a clip and get it made",
+          "icon": "video",
+          "opens": "video"
+        }
+      ]
     },
     {
       "id": "hutash-subs",
       "type": "application",
       "category": "Video Tools",
       "hutash": "apps/hutash-subs.hutash",
-      "sha256": "a1b9a8310770bf81e470c2a49f2983e7eff39fdb12fa07d4d7d4dd02530300a0",
+      "sha256": "ba4dd19f41606db7985fcf7b193718851e85ae8c98dbe126fd27cd6f7908c9e7",
       "name": "Hutash Subs (Beta)",
       "description": "Transcribe and translate video subtitles locally using AI models",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "license": "MIT",
       "min_vram_gb": 0,
       "disk_size_gb": null,
@@ -2191,7 +2399,7 @@
       "hf_revision": null,
       "allow_patterns": null,
       "weights_external": false,
-      "min_os_version": "1.0.11",
+      "min_os_version": "1.0.12",
       "requires": {
         "kit": 1,
         "widgets": [
@@ -2212,6 +2420,164 @@
           "video_player",
           "waveform_timeline"
         ]
+      },
+      "tasks": [
+        {
+          "title": "Turn a video into subtitles",
+          "description": "Pick a video or audio file and get timed subtitles",
+          "icon": "mic",
+          "opens": "transcribe"
+        },
+        {
+          "title": "Translate subtitles into another language",
+          "description": "Bring an existing subtitle file into a new language",
+          "icon": "globe",
+          "opens": "translate"
+        },
+        {
+          "title": "Subtitles in two languages at once",
+          "description": "Transcribe and translate in one go",
+          "icon": "languages",
+          "opens": "transcribe-translate"
+        }
+      ],
+      "workflows": [
+        {
+          "id": "render-plain",
+          "label": "Render Plain Video",
+          "inputs": {
+            "media_file": {
+              "type": "file",
+              "required": true
+            },
+            "subtitle_text": {
+              "type": "text",
+              "required": true
+            },
+            "output_dir": {
+              "type": "text",
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "render-styled",
+          "label": "Render Styled Video",
+          "inputs": {
+            "media_file": {
+              "type": "file",
+              "required": true
+            },
+            "segments": {
+              "type": "json",
+              "required": true
+            },
+            "style": {
+              "type": "dropdown",
+              "default": "classic"
+            },
+            "platform": {
+              "type": "dropdown",
+              "default": "auto"
+            },
+            "output_dir": {
+              "type": "text",
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "transcribe-translate",
+          "label": "Transcribe + Translate",
+          "inputs": {
+            "media_file": {
+              "type": "file",
+              "required": true
+            },
+            "source_language": {
+              "type": "dropdown",
+              "default": "auto"
+            },
+            "target_language": {
+              "type": "dropdown",
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "transcribe",
+          "label": "Transcribe",
+          "inputs": {
+            "media_file": {
+              "type": "file",
+              "required": true
+            },
+            "source_language": {
+              "type": "dropdown",
+              "default": "auto"
+            }
+          }
+        },
+        {
+          "id": "translate",
+          "label": "Translate",
+          "inputs": {
+            "source_file": {
+              "type": "file",
+              "required": true
+            },
+            "source_language": {
+              "type": "dropdown",
+              "default": "en"
+            },
+            "target_language": {
+              "type": "dropdown",
+              "required": true
+            }
+          }
+        }
+      ],
+      "triggers": [
+        {
+          "parameters": [
+            {
+              "id": "source_language",
+              "source": "catalogue",
+              "label": "Language spoken",
+              "capability": "stt",
+              "from": "languages"
+            }
+          ],
+          "id": "make-subtitles",
+          "kind": "file_menu",
+          "workflow": "transcribe",
+          "operation": null,
+          "accepts": [
+            ".mp4",
+            ".mkv",
+            ".mov",
+            ".webm",
+            ".mp3",
+            ".wav",
+            ".m4a"
+          ],
+          "label": "Make subtitles",
+          "input": "media_file",
+          "output": {
+            "use": "subtitles",
+            "type": "srt",
+            "name": null
+          },
+          "presettable": [
+            "source_language"
+          ],
+          "presets": [],
+          "offer_at_install": true,
+          "concurrency": 1
+        }
+      ],
+      "trigger_capabilities": {
+        "make-subtitles": "stt"
       }
     }
   ]
