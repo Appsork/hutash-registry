@@ -51,7 +51,7 @@ Other platform constants the audit lists and the scan cannot see by name (AUDIT-
 | `packages/hutash_workflow/permission_needs.py` | `MAX_NEEDS`, `MAX_PURPOSE` | A size or count limit so one run, message or file cannot exhaust memory or the screen (C7, resource limit). |
 | `packages/hutash_workflow/runner.py` | `47990` | Fixed platform address (C1): the engine and the OS backend; every app's own port comes from the engine's pool. |
 | `packages/hutash_workflow/runner.py` | `hutashd.json` | The engine's config and token file (C3, C4): the one place the session token and engine settings live. |
-| `packages/hutash_workflow/server/config.py` | `47990` | Fixed platform address (C1): the engine and the OS backend; every app's own port comes from the engine's pool. |
+| `packages/hutash_engine_client/client.py` | `47990` | Fixed platform address (C1): the engine and the OS backend; every app's own port comes from the engine's pool. |
 | `packages/hutash_workflow/server/config.py` | `hutashd.json` | The engine's config and token file (C3, C4): the one place the session token and engine settings live. |
 | `packages/hutash_workflow/server/folder_run.py` | `MAX_FILES` | A size or count limit so one run, message or file cannot exhaust memory or the screen (C7, resource limit). |
 | `packages/hutash_workflow/server/routers/hanu.py` | `HISTORY_MESSAGE_LIMIT`, `MAX_OFFERED_OPERATIONS` | A size or count limit so one run, message or file cannot exhaust memory or the screen (C7, resource limit). |
