@@ -1,11 +1,11 @@
 {
-    "version":  "1.0.12",
-    "notes":  "A much smaller installer. Studio and the GPU libraries are now fetched when you install them. Fixes the Store backend start-up.",
-    "pub_date":  "2026-12-24T16:09:31Z",
+    "version":  "1.0.13",
+    "notes":  "Cancel for app installs, Retry with the full reason, and installs that ignore the computer\u0027s own Python and uv settings.",
+    "pub_date":  "2026-12-27T18:22:32Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "url":  "https://github.com/Appsork/hutash-registry/releases/download/v1.0.12/Hutash-OS-Setup.exe",
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY3paRnUvZXVJQU5FRkR3VHN3a0t6dEVWcHFROUF5VmNlWWp6MkgyckxYVUxnUVRwV1MwKzNrVnJDazZqUFZ6amFUc1ZnVll0bVByKytFVW0zcHRZTW1ibHpnQkhTYWdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTI4NTcxCWZpbGU6SHV0YXNoIE9TXzEuMC4xMl94NjQtc2V0dXAuZXhlCnlBYTBKUkRqeERXd29QYlJwK3BjMVhPTzViNHlUUUl4VW00bmJ5RFRtZVVjN3NEVXIxQXdWTjc1ZjRaSkxKNEEycXI3dzMxZ3lZRTRmTTF2c21qZERRPT0K"
+                                             "url":  "https://github.com/Appsork/hutash-registry/releases/download/v1.0.13/Hutash-OS-Setup.exe",
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY3paRnUvZXVJQUQ0NlRWOHZJMExMaERHeG5NQU10NWtTbkc5SjlLdkZ2ZnR4ZDRYR2l6R1BlbThhVG5HNTdXbW02YlNkdDhqOWV4ZUtnZ0NHQ3NDS2ZTR2lrRC9GTkE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mzk1NzUyCWZpbGU6SHV0YXNoIE9TXzEuMC4xM194NjQtc2V0dXAuZXhlCkdsRkZJS3lRZWtrNTNsQ1ZiTGtydTlzckRQenV1anB5SDQwclNoSTJZb2pteWFGMzJMWjVLVTVxemJDVlNRZnAwWWtrNEt4bFF5VTFLMkM4OGdTYUR3PT0K"
                                          }
                   }
 }
