@@ -1,11 +1,11 @@
 {
-    "version":  "1.0.13",
-    "notes":  "Cancel for app installs, Retry with the full reason, and installs that ignore the computer\u0027s own Python and uv settings.",
-    "pub_date":  "2026-12-27T18:22:32Z",
+    "version":  "1.0.14",
+    "notes":  "Hutash OS 1.0.14\n- The diagnostics switch now controls crash reports and usage data. They stay off unless you turn it on.\n- Each model now shows its licence, and the wording about licences is clearer.\n- Behind a proxy or a company certificate: installs and models now receive more of your network settings.\n- If the chat model is still starting, the chat now says so in plain words.\n- First run no longer creates folders before you choose where to store your files.\n- Studio now installs on a fresh computer.\n- If an install fails, Hutash says why and you can try again.\n- You can now remove an app while it is running.\n- Uninstalling Hutash also removes its Start menu entries.\n- If your files folder is missing, Hutash says so and offers Retry.\n- Removing a model now names the apps that use it.",
+    "pub_date":  "2026-12-30T08:26:19Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "url":  "https://github.com/Appsork/hutash-registry/releases/download/v1.0.13/Hutash-OS-Setup.exe",
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY3paRnUvZXVJQUQ0NlRWOHZJMExMaERHeG5NQU10NWtTbkc5SjlLdkZ2ZnR4ZDRYR2l6R1BlbThhVG5HNTdXbW02YlNkdDhqOWV4ZUtnZ0NHQ3NDS2ZTR2lrRC9GTkE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mzk1NzUyCWZpbGU6SHV0YXNoIE9TXzEuMC4xM194NjQtc2V0dXAuZXhlCkdsRkZJS3lRZWtrNTNsQ1ZiTGtydTlzckRQenV1anB5SDQwclNoSTJZb2pteWFGMzJMWjVLVTVxemJDVlNRZnAwWWtrNEt4bFF5VTFLMkM4OGdTYUR3PT0K"
+                                             "url":  "https://github.com/Appsork/hutash-registry/releases/download/v1.0.14/Hutash-OS-Setup.exe",
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY3paRnUvZXVJQUVrWXNJRktjRWNaT3FrNjdTam5EY0VnZlpFQXpBbTZRRzFIb0w4Nkpwb1IxNkxSV2lkY2hXQ3JsWDZjSXE2dmxzVGQ5ZnJHUXNXK1pIOVZnV2NiaVE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjE5MTc4CWZpbGU6SHV0YXNoIE9TXzEuMC4xNF94NjQtc2V0dXAuZXhlCndWM3A0Wm5DMnFBTnp2UVpycWpNb3VrckJKUE1HY3BjUkdEbnhCdUQxTXpXQVZtWW5XS1d2SWQ1YVBScDFNWC9GVHAvNWxXZG5pcjFibFZuenZZNURnPT0K"
                                          }
                   }
 }
